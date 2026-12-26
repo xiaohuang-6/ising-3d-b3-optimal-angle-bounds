@@ -1,0 +1,15 @@
+=== [1/5] Compile & verify C++17 exact 256-bit/BigInt lattice enumerator ===
+SELFTEST_ENUM=PASS
+BYTE_IDENTICAL_ENUM=PASS
+=== [2/5] AST zero-float audit on src/verify_b3.py ===
+AST_ZERO_FLOAT_AUDIT=PASS
+=== [3/5] Zero-float pure-integer/Fraction verifier & byte-identity ===
+EXACT_B3_STATUS=PASS
+EXACT_B3_JSON={"cube_gauss4_quads": 70, "cube_gks_pairs": 78, "cube_switching_quads": 42, "delays_checked": [2, 4, 6, 8], "thm1_certified_max": "37/50", "thm1_gain_vs_4785": "9/2", "thm1_sup": "3/4", "thm2a_15_2_cert": "1/75", "thm2a_15_2_sup": "1/72", "thm2a_4_sup": "1/2", "thm2a_5_sup": "9/28", "thm2a_7_sup": "1/20", "thm2b_density_15_2": {"lower": "49/143", "upper": "5/13"}, "thm2b_density_8_lim": {"lower": "8/21", "upper": "3/7"}, "thm2b_density_9_lim": {"lower": "25/56", "upper": "1/2"}, "thm2c_15_2_sup": "9/88", "thm2c_89_10_sup": "1/1640", "thm3_q8_min_lb_3d": "43/143", "thm3_ratio_2d": "75264/390625", "thm3_ratio_3d": "27216/78125", "undelayed_det": -46}
+BYTE_IDENTICAL_EXACT=PASS
+=== [4/5] Independent python-flint Arb ball-arithmetic verifier ===
+ARB_B3_STATUS=PASS
+ARB_B3_JSON={"all_gram_strictly_pd": true, "dps": 50, "k0_err_ub": "4.37e-35", "lemma32_m_boxes": [2, 2, 2], "q8_min_lb": "0.39185126", "q8_min_ub": "1.2160410", "r8_err_ub": "9.12e-26", "r9_err_ub": "2.19e-31", "regime2_d_boxes": [2, 2, 2]}
+BYTE_IDENTICAL_ARB=PASS
+=== [5/5] Adversarial tamper suite (16 mutations) ===
+TAMPER_TESTS_REJECTED=16/16

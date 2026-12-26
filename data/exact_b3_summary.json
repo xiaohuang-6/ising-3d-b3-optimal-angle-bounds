@@ -1,0 +1,224 @@
+{
+  "suite1_hankel": {
+    "A": [
+      18,
+      8,
+      1,
+      0,
+      0
+    ],
+    "undelayed_det": -46
+  },
+  "suite2_lagrange": {
+    "bootstrap_theta_5_6": [
+      "5/3",
+      "55/18",
+      "455/108"
+    ],
+    "bootstrap_theta_9_10": [
+      "9/5",
+      "171/50",
+      "2439/500"
+    ],
+    "delays_checked": [
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "suite3_exponents": {
+    "thm1_checks": [
+      {
+        "L": "4/3",
+        "a": "0",
+        "cert_M": 16,
+        "delta_certified": "1/2",
+        "delta_sup": "3/4"
+      },
+      {
+        "L": "4/3",
+        "a": "0",
+        "cert_M": 64,
+        "delta_certified": "5/8",
+        "delta_sup": "3/4"
+      },
+      {
+        "L": "4/3",
+        "a": "0",
+        "cert_M": 128,
+        "delta_certified": "7/10",
+        "delta_sup": "3/4"
+      },
+      {
+        "L": "4/3",
+        "a": "0",
+        "cert_M": 512,
+        "delta_certified": "37/50",
+        "delta_sup": "3/4"
+      }
+    ],
+    "thm2a_checks": [
+      {
+        "L": "8/5",
+        "a": "1",
+        "cert_M": 256,
+        "delta_certified": "3/5",
+        "delta_sup": "5/8",
+        "gamma": "3"
+      },
+      {
+        "L": "2",
+        "a": "2",
+        "cert_M": 256,
+        "delta_certified": "12/25",
+        "delta_sup": "1/2",
+        "gamma": "4"
+      },
+      {
+        "L": "7/3",
+        "a": "3",
+        "cert_M": 128,
+        "delta_certified": "3/10",
+        "delta_sup": "9/28",
+        "gamma": "5"
+      },
+      {
+        "L": "13/5",
+        "a": "7/2",
+        "cert_M": 256,
+        "delta_certified": "23/100",
+        "delta_sup": "25/104",
+        "gamma": "11/2"
+      },
+      {
+        "L": "31/11",
+        "a": "19/5",
+        "cert_M": 256,
+        "delta_certified": "19/100",
+        "delta_sup": "121/620",
+        "gamma": "29/5"
+      },
+      {
+        "L": "5999/1999",
+        "a": "4001/1000",
+        "cert_M": 256,
+        "delta_certified": "4/25",
+        "delta_sup": "3996001/23996000",
+        "gamma": "6"
+      },
+      {
+        "L": "5",
+        "a": "5",
+        "cert_M": 128,
+        "delta_certified": "9/200",
+        "delta_sup": "1/20",
+        "gamma": "7"
+      },
+      {
+        "L": "9",
+        "a": "11/2",
+        "cert_M": 256,
+        "delta_certified": "1/75",
+        "delta_sup": "1/72",
+        "gamma": "15/2"
+      },
+      {
+        "L": "41",
+        "a": "59/10",
+        "cert_M": 1024,
+        "delta_certified": "1/1700",
+        "delta_sup": "1/1640",
+        "gamma": "79/10"
+      }
+    ],
+    "thm2b_densities": {
+      "15/2": {
+        "lower": "49/143",
+        "upper": "5/13"
+      },
+      "17/2": {
+        "lower": "27/65",
+        "upper": "7/15"
+      },
+      "8": {
+        "lower": "8/21",
+        "upper": "3/7"
+      },
+      "9": {
+        "lower": "25/56",
+        "upper": "1/2"
+      }
+    },
+    "thm2c_checks": [
+      {
+        "L": "2",
+        "a": "2",
+        "cert_M": 256,
+        "delta_certified": "12/25",
+        "delta_sup": "1/2",
+        "gamma": "5"
+      },
+      {
+        "L": "7/3",
+        "a": "3",
+        "cert_M": 128,
+        "delta_certified": "3/10",
+        "delta_sup": "9/28",
+        "gamma": "6"
+      },
+      {
+        "L": "5999/1999",
+        "a": "4001/1000",
+        "cert_M": 256,
+        "delta_certified": "4/25",
+        "delta_sup": "3996001/23996000",
+        "gamma": "7"
+      },
+      {
+        "L": "11/3",
+        "a": "9/2",
+        "cert_M": 512,
+        "delta_certified": "1/10",
+        "delta_sup": "9/88",
+        "gamma": "15/2"
+      },
+      {
+        "L": "5",
+        "a": "5",
+        "cert_M": 128,
+        "delta_certified": "9/200",
+        "delta_sup": "1/20",
+        "gamma": "8"
+      },
+      {
+        "L": "9",
+        "a": "11/2",
+        "cert_M": 256,
+        "delta_certified": "1/75",
+        "delta_sup": "1/72",
+        "gamma": "17/2"
+      },
+      {
+        "L": "41",
+        "a": "59/10",
+        "cert_M": 1024,
+        "delta_certified": "1/1700",
+        "delta_sup": "1/1640",
+        "gamma": "89/10"
+      }
+    ]
+  },
+  "suite4_barriers": {
+    "q8_min_lb_3d": "43/143",
+    "ratio_2d": "75264/390625",
+    "ratio_3d": "27216/78125",
+    "tail_2d_ub": "28",
+    "tail_3d_ub": "182/3"
+  },
+  "suite5_cube": {
+    "cube_gauss4_quads": 70,
+    "cube_gks_pairs": 78,
+    "cube_switching_quads": 42
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "dps": 50,
+  "integrals": {
+    "cauchy_err_ub": "1.76e-29",
+    "k0_err_ub": "4.37e-35",
+    "phi_bound_ok": true,
+    "r8_err_ub": "9.12e-26",
+    "r9_err_ub": "2.19e-31"
+  },
+  "lemma32_fm": [
+    {
+      "boxes": 2,
+      "m": 1,
+      "min_lb": "0.34422864"
+    },
+    {
+      "boxes": 2,
+      "m": 2,
+      "min_lb": "1.1669919"
+    },
+    {
+      "boxes": 2,
+      "m": 3,
+      "min_lb": "1.9154021"
+    }
+  ],
+  "q8_min_s2": {
+    "beats_43_143": true,
+    "boxes": 182991,
+    "min_1_plus_q8_lb": "0.39185126",
+    "min_1_plus_q8_ub": "1.2160410"
+  },
+  "regime2_h": [
+    {
+      "boxes": 2,
+      "d": 2,
+      "min_lb": "1.0077627"
+    },
+    {
+      "boxes": 2,
+      "d": 4,
+      "min_lb": "3.1014149"
+    },
+    {
+      "boxes": 2,
+      "d": 6,
+      "min_lb": "5.3628660"
+    }
+  ],
+  "rp_gram": {
+    "all_strictly_pd": true,
+    "gstar_3d_ax_dim": 18,
+    "gstar_3d_bond_dim": 18,
+    "gstar_3d_diag_dim": 18,
+    "hstar_2d_ax_dim": 16,
+    "hstar_2d_bond_dim": 16,
+    "hstar_2d_diag_dim": 16,
+    "undelayed_det_arb": -46
+  },
+  "status": "PASS"
+}
