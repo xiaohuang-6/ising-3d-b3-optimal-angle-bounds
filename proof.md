@@ -2,7 +2,7 @@
 
 **Status:** Partial result for `PC-90688` (3D Ising Critical Point collection, Block B3: Rotational invariance).  
 **Premises:** Classical inequalities and peer-reviewed papers `[ADCS15]`, `[DCT16]`, and `[DCP25]` only (zero unrefereed preprints used as premises; zero Monte Carlo or conformal bootstrap input).  
-**Machine verification:** Three independent deterministic layers (`verify_b3.py` zero-float pure-integer/`Fraction` verifier + 16-case adversarial tamper suite, `certify_arb.py` independent `python-flint` Arb ball-arithmetic verifier, and `verify_enum_3x3x2.cpp` exact 256-bit/`BigInt` C++17 lattice enumerator across all $2^{18} = 262{,}144$ states of $3\times 3\times 2$ and $2^{16} = 65{,}536$ states of $2\times 2\times 4$).
+**Machine verification:** Three independent deterministic layers (`verify_b3.py` zero-float pure-integer/`Fraction` verifier + 18-case adversarial tamper suite, `certify_arb.py` independent `python-flint` Arb ball-arithmetic verifier, and `verify_enum_3x3x2.cpp` exact 256-bit/`BigInt` C++17 lattice enumerator across all $2^{18} = 262{,}144$ states of $3\times 3\times 2$ and $2^{16} = 65{,}536$ states of $2\times 2\times 4$).
 
 ---
 
@@ -77,20 +77,20 @@ $$
 
 ### Theorem 2B (Lower bounds, near-record densities, and conditional all-scale corollaries)
 At $\beta = \beta_c$ in $d = 3$:
-1. **Unconditional axial bounds:** $c m^{-6} \le g(m) \le C m^{-2}$ for all $m \ge 4$, $\limsup_{m\to\infty} m^5 g(m) > 0$, and sub-unitarity decay $u_m \le C_\delta (n/m)^\delta u_n$ ($m \ge n \ge 4$, all $0 < \delta < 1$) holds for both $u_m = s_m$ and $u_m = g(m)$.
-2. **Logarithmic densities of $\mathcal{E}_{\gamma,\tau}$:** For every $\tau > 0$,
+1. **Unconditional axial bounds (*not new* relative to `#5985` and `#8487`):** $c m^{-6} \le g(m) \le C m^{-2}$ for all $m \ge 4$, $\limsup_{m\to\infty} m^5 g(m) > 0$, and sub-unitarity decay $u_m \le C_\delta (n/m)^\delta u_n$ ($m \ge n \ge 4$, all $0 < \delta < 1$) holds for both $u_m = s_m$ and $u_m = g(m)$. *(These lower bounds are strictly weaker than accepted `#8487`'s stated $g_\varepsilon(R) \ge c R^{-5}$ and $\limsup R^4(\log R)^2 g_\varepsilon(R) > 0$, which use `[DSS23]`, and are re-proved here only to keep the argument self-contained under `[ADCS15]`, `[DCT16]`, `[DCP25]`.)*
+2. **Logarithmic densities of $\mathcal{E}_{\gamma,\tau}$ (*not new* for $\gamma \in (5, 8]$ relative to `#5985` and `#8487`):** For every fixed $\tau > 0$,
    $$
    \liminf_{X\to\infty} D_{\gamma,\tau}(X) \ge \frac{(\gamma - 4)^2}{(\gamma - 2)(\gamma - 1)} \quad (\gamma \in [6, 9)), \qquad
    \limsup_{X\to\infty} D_{\gamma,\tau}(X) \ge \frac{\gamma - 5}{\gamma - 1} \quad (\gamma \in (5, 9)).
    \tag{4}
    $$
-   At $\gamma = 15/2$: lower $\ge 49/143$, upper $\ge 5/13$. Limits as $\gamma \to 8^-$: $8/21$ and $3/7$. Limits as $\gamma \to 9^-$ (applicable to Theorem 2C): $25/56$ and $1/2$.
-3. **Conditional reverse-doubling:** If there exist an integer $m \ge 2$ and $\gamma \in (2, 8)$ such that $\liminf_{R\to\infty} g(mR)/g(R) > m^{-\gamma}$, then $B_R^{(\gamma)} \le C R^\gamma g(R)$ for all $R \ge 4$, so $|G_{\beta_c}(x) - G_{\beta_c}(y)| \le C_\delta R^{-\delta} g(R)$ holds for **all** $R \ge 4$ and all $0 < \delta < \delta_*^{\mathrm{3D}}(\gamma)$.
+   At $\gamma = 15/2$: lower $\ge 49/143$, upper $\ge 5/13$. Limits as $\gamma \to 8^-$: $8/21$ and $3/7$. Limits as $\gamma \to 9^-$ (applicable to Theorem 2C): $25/56$ and $1/2$. *(Relative to accepted `#8487` — which states stronger densities $(\gamma-5)/(\gamma-1)$ and $(\gamma-4)/(\gamma-1)$ for $\tau \ge \tau_2$, e.g. `5/13` and `7/13` at $\gamma = 15/2$, `3/7` and `4/7` at $\gamma = 8$, limits `1/2` and `5/8` as $\gamma \to 9^-$ — our density bounds are strictly weaker, though valid for every fixed $\tau > 0$.)*
+3. **Conditional reverse-doubling:** If there exist an integer $m \ge 2$ and $\gamma \in (2, 8)$ such that $\liminf_{R\to\infty} g(mR)/g(R) > m^{-\gamma}$, then $B_R^{(\gamma)} \le C R^\gamma g(R)$ for all $R \ge 4$, so $|G_{\beta_c}(x) - G_{\beta_c}(y)| \le C_\delta R^{-\delta} g(R)$ holds for **all** $R \ge 4$ and all $0 < \delta < \delta_*^{\mathrm{3D}}(\gamma)$. *(Accepted `#8487` states the analogous reduction for $\gamma < 9$ with smaller exponents on $[5, 9)$.)*
 4. **Conditional convergent-exponent:** If $\kappa = -\lim_{R\to\infty} \log g(R)/\log R$ exists, then $2 \le \kappa \le 5$, and for **all** large $R$,
    $$
    |G_{\beta_c}(x) - G_{\beta_c}(y)| \le C_\delta R^{-\delta} g(R)
    $$
-   for every **$0 < \delta < 9/28$** (`321{,}428×` accepted `#5985`'s $10^{-6}$, `3.86×` `#8487`'s $1/12$), and for every **$0 < \delta < 1/2$** if $\kappa \le 4$.
+   for every **$0 < \delta < 9/28$** (`321{,}428×` accepted `#5985`'s $10^{-6}$, `3.86×` `#8487`'s $1/12$), and for every **$0 < \delta < 1/2$** if $\kappa \le 4$ (`6.00×` `#8487`'s $1/12$).
 
 ### Theorem 2C (2D $x_3$-damped planar energy correlator, all $\gamma \in (3, 9)$)
 For integers $R \ge 4$ and $x_\perp \in \mathbb{Z}^2$, define the $x_3$-damped planar energy correlator
@@ -106,12 +106,13 @@ Moreover, for any $0 < \tau < \frac{2}{3}\delta$ and all $R \in \mathcal{E}_{\ga
 $$
 \frac{|\widetilde{G}_R(x_\perp) - \widetilde{G}_R(y_\perp)|}{\widetilde{G}_R(R e_1)} \le C\, R^{-(\delta - \frac{3}{2}\tau)}.
 $$
-Representative supremum exponents: $\gamma = 15/2$: $\delta < 9/88 \approx 0.1023$ (`14.25×` `#8487`'s $\delta_2$); $\gamma = 8$: $\delta < 1/20$ (`9.90×`); $\gamma = 17/2$: $\delta < 1/72$ (`5.19×`); $\gamma = 89/10$: $\delta < 1/1640$ (`1.09×`). (Under the convergent-exponent hypothesis, $\widetilde{G}_R$ satisfies relative error $O(R^{-\delta})$ for all $\delta < 1/2$ across the entire range $2 \le \kappa \le 5$.)
+Representative supremum exponents (for 2D $x_3$-damped $\widetilde{G}_R$ only; `#8487` claims its exponents for full 3D pointwise $G$): $\gamma = 15/2$: $\delta < 9/88 \approx 0.1023$; $\gamma = 8$: $\delta < 1/20$; $\gamma = 17/2$: $\delta < 1/72$; $\gamma = 89/10$: $\delta < 1/1640$. (Under the convergent-exponent hypothesis, $\widetilde{G}_R$ satisfies relative error $O(R^{-\delta})$ for all $\delta < 1/2$ across the entire range $2 \le \kappa \le 5$.)
 
 **Honesty boundary.** Theorem 2C applies strictly to the $x_3$-damped planar correlator $\widetilde{G}_R(x_\perp)$, **not** to pointwise 3D $G_{\beta_c}(x_1, x_2, x_3)$: summing over $x_3$ fixes $p_3 = 0$ and suppresses terms such as $6 p_1^2 p_2^2 p_3^2 / |p|^2$ in the 3D symbol. Full 3D pointwise control in this proof covers $\gamma \in (2, 8)$ (Theorem 2A).
 
-### Theorem 3 (Certified sharp $\gamma = 9$ barriers in 3D and 2D, no mollifier)
-1. **3D barrier:** Let $L_4 = \partial_x^4 + \partial_y^4 + \partial_z^4$. On $\mathbb{R}^3 \setminus \{0\}$,
+### Theorem 3 (Unmollified $\gamma = 9$ delayed-RP examples in 3D and 2D)
+The $\gamma = 9$ delayed-RP barrier in 3D is already established in accepted `#8487` Proposition 1.2 (using the same polynomial $Q_8$ with additive constant $8$ and a radius-$1/4$ mollifier). Here we record unmollified discrete examples in 3D and 2D:
+1. **3D example:** Let $L_4 = \partial_x^4 + \partial_y^4 + \partial_z^4$. On $\mathbb{R}^3 \setminus \{0\}$,
    $$
    L_4(r^{-1}) = 42\,\frac{x^4 + y^4 + z^4 - 3(x^2y^2 + y^2z^2 + z^2x^2)}{r^9}, \qquad
    L_4^2(r^{-1}) = 124740\,\frac{Q_8(x, y, z)}{r^{17}},
@@ -121,20 +122,21 @@ Representative supremum exponents: $\gamma = 15/2$: $\delta < 9/88 \approx 0.102
    Q_8(x, y, z) = 1 - 18 e_2 + 65 e_2^2 - 52 e_3.
    $$
    Define $G_*(x) = (1 + Q_8(x/|x|))/|x|^9$ for $x \in \mathbb{Z}^3 \setminus \{0\}$ and $G_*(0) = 100$. Then:
-   - $G_*$ is $O_h$-invariant, strictly positive ($1 + Q_8 \ge 43/143 > 0$; certified Arb enclosure in `data/arb_b3_summary.json`), and strictly positive definite on $\mathbb{Z}^3$ (strict diagonal dominance: $\sum_{x \ne 0} 2|x|^{-9} \le 182/3 < 100$);
-   - $G_*$ satisfies exact delayed reflection positivity for every axial site mirror ($x\cdot v \ge 1$), axial bond mirror ($x\cdot v \ge 1$), and face-diagonal site mirror ($x\cdot v \ge 1$);
+   - $G_*$ is $O_h$-invariant, strictly positive ($1 + Q_8 \ge 43/143 > 0$; certified Arb enclosure $\min_{S^2}(1+Q_8) \ge 0.39185126$ in `data/arb_b3_summary.json`), and strictly positive definite on $\mathbb{Z}^3$ (strict diagonal dominance: $\sum_{x \ne 0} 2|x|^{-9} \le 182/3 < 100$);
+   - $G_*$ satisfies exact delayed reflection positivity for every axial site mirror ($x\cdot v \ge 1$), axial bond mirror ($x\cdot v \ge 1$), and face-diagonal site mirror ($x\cdot v \ge 1$) without a mollifier;
    - $\sum_{x \ne 0} |x|^a G_*(x) < \infty$ for every $a < 6$ (corresponding to $\gamma < 9$);
-   - Its exact anisotropy ratio between $(5k, 0, 0)$ and $(3k, 4k, 0)$ is
+   - For the one-parameter family $G_c(x) = (c + Q_8(x/|x|))/|x|^9$, the constant-in-$k$ anisotropy ratio between $(5k, 0, 0)$ and $(3k, 4k, 0)$ is
      $$
-     \frac{G_*(5k,0,0) - G_*(3k,4k,0)}{G_*(5k,0,0)} = \frac{1 - 23693/78125}{2} = \frac{27216}{78125} \approx 0.348365,
+     \frac{G_c(5k,0,0) - G_c(3k,4k,0)}{G_c(5k,0,0)} = \frac{1 - 23693/78125}{c + 1} = \frac{54432}{78125(c + 1)},
      $$
-     which is constant in $k$ (zero power decay at $\gamma = 9$) and **`4.5×`** larger than `#8487`'s $6048/78125$.
-2. **2D barrier:** Let $L_{4,\mathrm{2D}} = \partial_x^4 + \partial_y^4$. On $\mathbb{R}^2 \setminus \{0\}$, $L_{4,\mathrm{2D}}^2(-\log r_\perp) = 20160\,\operatorname{Re}((x+iy)^8)/r_\perp^{16}$. Define $H_*(x_\perp) = (2 + \cos 8\theta)/|x_\perp|^8$ ($x_\perp \ne 0$) and $H_*(0) = 50$. Then $H_*$ is $D_4$-invariant, strictly positive ($H_* \ge |x_\perp|^{-8}$), strictly positive definite on $\mathbb{Z}^2$ ($\sum_{x_\perp \ne 0} 3|x_\perp|^{-8} \le 28 < 50$), satisfies delayed RP for all axial site, axial bond, and diagonal site mirrors at distance $\ge 1$, satisfies $\sum_{x_\perp \ne 0} |x_\perp|^a H_*(x_\perp) < \infty$ for every $a < 6$ ($\gamma = a + 3 < 9$), and has exact constant anisotropy ratio between $(5k, 0)$ and $(3k, 4k)$ equal to
+     which equals `27216/78125` $\approx 0.348365$ at $c = 1$ (and `6048/78125` at `#8487`'s $c = 8$). Because this ratio depends on the arbitrary additive constant $c$ (for instance $c = 7/10$ keeps $0.7 + Q_8 \ge 0.091851261 > 0$ and already yields the larger ratio `108864/265625` $\approx 0.4098$), `27216/78125` is **not** a sharp ratio and is **not** compared as a mathematical gain over `#8487`'s `6048/78125`.
+2. **2D example:** Let $L_{4,\mathrm{2D}} = \partial_x^4 + \partial_y^4$. On $\mathbb{R}^2 \setminus \{0\}$, $L_{4,\mathrm{2D}}^2(-\log r_\perp) = 20160\,\operatorname{Re}((x+iy)^8)/r_\perp^{16}$. Define $H_*(x_\perp) = (2 + \cos 8\theta)/|x_\perp|^8$ ($x_\perp \ne 0$) and $H_*(0) = 50$. Then $H_*$ is $D_4$-invariant, strictly positive ($H_* \ge |x_\perp|^{-8}$), strictly positive definite on $\mathbb{Z}^2$ ($\sum_{x_\perp \ne 0} 3|x_\perp|^{-8} \le 28 < 50$), satisfies delayed RP for all axial site, axial bond, and diagonal site mirrors at distance $\ge 1$, satisfies $\sum_{x_\perp \ne 0} |x_\perp|^a H_*(x_\perp) < \infty$ for every $a < 6$ ($\gamma = a + 3 < 9$), and has exact constant anisotropy ratio between $(5k, 0)$ and $(3k, 4k)$ equal to
    $$
-   \frac{H_*(5k,0) - H_*(3k,4k)}{H_*(5k,0)} = \frac{1 - 164833/390625}{3} = \frac{75264}{390625} \approx 0.192676.
+   \frac{H_*(5k,0) - H_*(3k,4k)}{H_*(5k,0)} = \frac{1 - 164833/390625}{3} = \frac{75264}{390625} \approx 0.192676
    $$
+   (which similarly depends on the arbitrary additive constant $2$ in $c + \cos 8\theta$, giving $\frac{225792}{390625(c+1)}$ for any $c > 1$).
 
-Thus $\gamma = 9$ (equivalently $a = 6$) is a sharp barrier for delayed-RP $O_h$-invariant kernels in 3D and delayed-RP $D_4$-invariant kernels in 2D.
+Together with `#8487` Proposition 1.2, these examples confirm that $\gamma = 9$ (equivalently $a = 6$) cannot be crossed using delayed RP and $O_h$- (resp. $D_4$-) invariance alone.
 
 ### Proposition 4 (Higher-point bounds)
 At $\beta = \beta_c$ in $d = 3$:
@@ -274,10 +276,10 @@ L(a) = \begin{cases}
 $$
 Note that $L(0) = 4/3$, $L(2) = 2$, $L(a) > 1$ for all $a \in [0, 6)$, and $L(a)(a + 2) - 8(L(a) - 1) = \max(0, a - 2) = 4 - e_{\mathrm{im}}(a)$.
 
-Fix a large integer $M \ge 16$ and choose tiny constants $\delta_1 = \delta_1(M) > 0$, $\delta_2 = \delta_1^2$, $\varepsilon = \delta_1 / 2$, and
+Fix a large integer $M \ge 16$ and choose tiny constants $0 < \delta_1 = \delta_1(M) \le e^{-2M}$ (so $\delta_1 < \frac{1}{4M^2} \le \frac{1}{1024}$ since $e^{2M} > \frac{4}{3}M^3 > 4M^2$), $\delta_2 = \delta_1^2$, $\varepsilon = \delta_2 / 8 = \delta_1^2 / 8$, and
 $$
-\beta = \left(1 + \frac{12\delta_1}{\pi}\right)^{-1} \ge 1 - \frac{1}{M}, \qquad
-\kappa = \frac{\pi}{\pi/4 - 2\varepsilon} \le 4 + \frac{1}{M}, \qquad
+\beta = \left(1 + \frac{12\delta_1}{\pi}\right)^{-1} > 1 - \frac{1}{M}, \qquad
+\kappa = \frac{\pi}{\pi/4 - 2\varepsilon} = \frac{4}{1 - \delta_1^2/\pi} < 4 + \frac{1}{M}, \qquad
 Y = \frac{\beta(1 - 1/M)}{\kappa L(a)} \log(1/r).
 $$
 For real $\tau$, define the nonnegative radial kernel
@@ -288,10 +290,10 @@ and for complex $q$ with $|\Im q| \le 2\sqrt{\delta_1}$, define
 $$
 \Psi(\theta, q) = \int_{\mathbb{R}} W(t + q)\,\psi(r e^t)^2\, T(r e^t e(\theta) + z e_3)\,dt,
 $$
-where $\psi \in C^\infty([0, \infty))$ equals $1$ on $[0, b_0/2]$ and $0$ on $[b_0, \infty)$ for sufficiently small $b_0 = b_0(\delta_1) > 0$. Write $c_m(q)$ for the $\theta$-Fourier coefficients of $\Psi(\cdot, q)$ ($c_m = 0$ unless $m \in 4\mathbb{Z}$, and $c_{-m} = c_m$ by evenness), and set $F(q) = e^{4q} c_4(q)$.
+where $\psi \in C^\infty([0, \infty))$ equals $1$ on $[0, b_0/2]$ and $0$ on $[b_0, \infty)$ for sufficiently small $b_0 = b_0(\delta_1) \in (0, 1/4]$ (chosen so that $b_0(3 + \cot\varepsilon) \le s_{\max}$, and for $a = 0$ also $c_0 + b_0(1 + \cot\varepsilon) \le s_{\max}$, where $s_{\max}$ is the small-momentum radius of Lemmas 3.1–3.2). Write $c_m(q)$ for the $\theta$-Fourier coefficients of $\Psi(\cdot, q)$ ($c_m = 0$ unless $m \in 4\mathbb{Z}$, and $c_{-m} = c_m$ by evenness), and set $F(q) = e^{4q} c_4(q)$.
 
-Then, for all sufficiently small $r$ (depending on $a, M, \delta_1$) and with $c_\tau = 2\sqrt{\delta_1}$, $\theta_3 = \frac{\log(\sqrt{\delta_1}/(2\delta_1 + \delta_2))}{\log(\sqrt{\delta_1}/(\frac{3}{2}\delta_1))} \ge 1 - \frac{1}{M}$, and $\sigma_0 = e_{\mathrm{im}}(a)\, \theta_3\, \frac{Y}{\log(1/r)}$:
-1. If $a < 4$, take $\sigma = \min(\sigma_0, 4 - a - \frac{1}{M})$ (note $\sigma_0 < 4 - a$ already holds for $a \in [0, a_0)$). Then the unsmoothed fourth harmonic $b_4(r, z)$ of $T(r e(\theta) + z e_3)$ satisfies
+Then, for all $|\tau| \le 2\log(1/r)$ and all sufficiently small $r$ (depending on $a, M, \delta_1$), with $c_\tau = 2\sqrt{\delta_1} < \frac{1}{M}$, $\theta_3 = \frac{\log(\sqrt{\delta_1}/(2\delta_1 + \delta_2))}{\log(\sqrt{\delta_1}/(\frac{3}{2}\delta_1))} = 1 - \frac{\log(\frac{4}{3} + \frac{2}{3}\delta_1)}{\frac{1}{2}\log(1/\delta_1) - \log(3/2)} > 1 - \frac{1/2}{M - 1/2} > 1 - \frac{1}{M}$ (using $e > 5/2 > 9/4 \implies \log(3/2) < 1/2$), and $\sigma_0 = e_{\mathrm{im}}(a)\, \theta_3\, \frac{Y}{\log(1/r)}$:
+1. If $a < 4$ (taking $M$ large enough that $1/M < 4 - a$), take $\sigma = \min(\sigma_0, 4 - a - \frac{1}{M})$ (note $\sigma_0 < 4 - a$ already holds for $a \in [0, a_0)$). Then the unsmoothed fourth harmonic $b_4(r, z)$ of $T(r e(\theta) + z e_3)$ satisfies
    $$
    |b_4(r, z)| \le C_{a,M}\, r^{a + \nu}, \qquad
    \nu = \sigma \cdot \frac{\rho/2}{c_\tau + \rho/2} \cdot \left(1 - \frac{1}{M}\right),
@@ -307,63 +309,101 @@ Then, for all sufficiently small $r$ (depending on $a, M, \delta_1$) and with $c
 
 **Proof.** We detail the five exact steps.
 
-*Step 1 (Charts and overlap propagation).* For each $\alpha \in (\pi/4)\mathbb{Z}$, set $n = e(\alpha)$, $e = e(\alpha + \pi/2)$, $u = \theta - \alpha$, $s_0 = \sin u$, and define on the strip $\varepsilon \le \Re u \le \pi/2 - \varepsilon$:
+*Step 1 (Charts and overlap propagation).* Decompose $W(t)$ into a linear combination of $W_\omega(t) = \exp((8 + i\omega)t - e^{\beta t})$ with $\omega \in \{0, +\tau, -\tau\}$ (specifically $W_0$, $W_0 + \frac{1}{2}(W_{+\tau} + W_{-\tau})$, or $W_0 + \frac{1}{2i}(W_{+\tau} - W_{-\tau})$). For each $\alpha \in (\pi/4)\mathbb{Z}$, set $n = e(\alpha)$, $e = e(\alpha + \pi/2)$, $u = \theta - \alpha$, $s_0 = \sin u$, and define on the strip $\varepsilon \le \Re u \le \pi/2 - \varepsilon$ (for $W$ and each component $W_\omega$):
 $$
-A_\alpha(\theta, q) = \int_0^{b_0} W\!\left(\log\frac{b}{r s_0} + q\right) T(b\cot u\, n + b e + z e_3)\,\frac{db}{b}.
+A_{\alpha, W_\omega}(\theta, q) = \int_0^{b_0} W_\omega\!\left(\log\frac{b}{r s_0} + q\right) T(b\cot u\, n + b e + z e_3)\,\frac{db}{b},
 $$
-Whenever $|\Im q| \le 5\delta_1$, we have $|-\arg s_0 + \Im q| \le (\pi/2 - \varepsilon) + 5\delta_1 \le \pi/2 + 5\delta_1$, so $\beta|-\arg s_0 + \Im q| \le \frac{\pi}{2} - \frac{\delta_1}{2}$ and $\cos(\beta(-\arg s_0 + \Im q)) \ge \sin(\delta_1/2) > 0$. Setting $D_1 = r^a e^{5\delta_1|\tau|}$ (or $D_1 = e^{5\delta_1|\tau|}$ for $a = 0$), Lemmas 3.1(1)/3.2(1) yield $|A_\alpha(\theta, q)| \le C_{\delta_1} D_1 e^{(a+2)|y|}$ for $y = \Im u$. (For $a = 0$, the extra factor $(r/b)^3 \le C v_b^{-3}$ is absorbed by $v_b^8$.)
+with $A_\alpha$ the corresponding linear combination. For $u = x + iy$ on $\varepsilon \le x \le \pi/2 - \varepsilon$, we have $\operatorname{sgn}(\arg s_0) = \operatorname{sgn}(y)$, $|\arg s_0| \le \pi/2 - \varepsilon$, $|\cot u| \le \cot\varepsilon$, $\Re\cot u > 0$, and $|\cot u|/\Re\cot u \le C_{\delta_1} e^{2|y|}$. Whenever $|\Im q| \le 5\delta_1$, we have $|-\arg s_0 + \Im q| \le (\pi/2 - \varepsilon) + 5\delta_1 < \pi/2 + 5\delta_1$, so $\beta|-\arg s_0 + \Im q| < \frac{\pi}{2} - \frac{\delta_1}{2}$ (as $\frac{\pi}{2} - \frac{\pi/2 + 5\delta_1}{1 + 12\delta_1/\pi} = \frac{\delta_1}{1 + 12\delta_1/\pi} > \frac{\delta_1}{2}$) and $\cos(\beta(-\arg s_0 + \Im q)) > \sin(\delta_1/2) > 0$. Setting $D_1 = r^a e^{5\delta_1|\tau|}$ (or $D_1 = e^{5\delta_1|\tau|}$ for $a = 0$) and noting $|e^{i\omega(\log(b/(rs_0)) + q)}| = e^{\omega(\arg s_0 - \Im q)}$, Lemmas 3.1(1)/3.2(1) yield, with $v_b = b/(r|s_0|)$,
+$$
+|A_{\alpha, W_\omega}(\theta, q)| \le \begin{cases}
+C_{\delta_1}\, D_1\, e^{(a+2)|y|}, & \omega y \le 0, \\
+C_{\delta_1}\, D_1\, e^{(\pi/2)|\omega|}\, e^{(a+2)|y|}, & \omega y \ge 0.
+\end{cases}
+$$
+(For $a = 0$, $X_{1/(|k|+|s|)}/X_{1/p_*} \le C(1 + v_b^{-3})$ is absorbed by $v_b^8$ since $|s_0| \ge \sin\varepsilon > 0$.)
 
-On the real interval of overlap of two neighboring strips (width $W = \pi/4 - 2\varepsilon$), $|A_\alpha - A_{\alpha+\pi/4}| \le C_{\delta_1} D_1 \exp(-c_{\delta_1} r^{-\beta})$, because disagreement requires $r e^t \ge b_0/2$. Applying the harmonic function $V(x, y) = \sin(\pi x/W)\frac{\sinh(\pi(LY+1-y)/W)}{\sinh(\pi(LY+1)/W)}$ on $[0, W]\times [0, LY+1]$ (and the reflected lower rectangle), since $\kappa L Y = \beta(1-1/M)\log(1/r)$, we obtain $e^{-\kappa L Y}/r^\beta = r^{-\beta/M} \to +\infty$, so at every horizontal point at fixed distance $\ge \delta_1/2$ from the strip endpoints and every $|y| \le L Y$,
+On the real overlap interval $[\alpha + \pi/4 + \varepsilon,\, \alpha + \pi/2 - \varepsilon]$ of width $W = \pi/4 - 2\varepsilon = \pi/4 - \delta_2/4$, we have $\arg s_0 = 0$ and disagreement requires $r e^t \ge b_0/2$, so $|A_{\alpha, W_\omega} - A_{\alpha+\pi/4, W_\omega}| \le C_{\delta_1} D_1 \exp(-c_{\delta_1} r^{-\beta})$. Fix the integer $K_0(a) = 8 + \lceil 5\pi L(a)/(L(a)-1) \rceil$. On the upper rectangle $[0, W]\times [0, LY+1]$ (and the reflected lower rectangle $[0, W]\times [-LY-1, 0]$), compare the harmonic measure $\omega_{\mathrm{bot}}(x, y)$ of the bottom side $[0, W]\times\{0\}$ with the harmonic minorant $V(x, y) = \sin(\pi x/W)\frac{\sinh(\kappa(LY+1-|y|))}{\sinh(\kappa(LY+1))} \le \omega_{\mathrm{bot}}(x, y)$ (by the maximum principle, since $V \le 1$ on $y = 0$ and $V = 0$ on the other three sides). At every horizontal point at fixed distance $\ge \frac{3}{8}\delta_2$ from both overlap endpoints and every $|y| \le LY$,
 $$
-|A_\alpha(\theta, q) - A_{\alpha+\pi/4}(\theta, q)| \le C_{\delta_1, B} D_1 r^B
+\omega_{\mathrm{bot}}(x, y) \ge \sin\!\left(\frac{3\pi\delta_2}{8W}\right)(1 - e^{-2\kappa})\, e^{-\kappa LY} = c_0(\delta_1)\, r^{\beta(1 - 1/M)},
+$$
+since $\kappa L Y = \beta(1 - 1/M)\log(1/r)$. Because $c_{\delta_1} c_0(\delta_1) r^{-\beta} r^{\beta(1 - 1/M)} = c_{\delta_1} c_0(\delta_1) r^{-\beta/M} \to +\infty$ dominates $\frac{\pi}{2}|\tau| + (a+2)(LY+1) + B\log(1/r) = O_{a,M}(\log(1/r))$ uniformly for $|\tau| \le 2\log(1/r)$, the maximum principle applied to $\log|A_{\alpha, W_\omega} - A_{\alpha+\pi/4, W_\omega}|$ gives, for every fixed $B > 0$ (we take $B = K_0(a) + 10$),
+$$
+|A_{\alpha, W_\omega}(\theta, q) - A_{\alpha+\pi/4, W_\omega}(\theta, q)| \le C_{\delta_1, B}\, D_1\, r^B
 \tag{13}
 $$
-for every fixed $B > 0$ (take $B = 10$).
+and hence the same bound for $A_\alpha - A_{\alpha+\pi/4}$, at every horizontal point at distance $\ge \frac{3}{8}\delta_2$ from the overlap endpoints and every $|y| \le LY$.
 
-*Step 2 (Contour shift and Fejér summation).* Define $A_y(t, q)$ by taking chart $\alpha$ on $\pi/8 \le t - \alpha < 3\pi/8$, and denote its $t$-Fourier coefficients by $d_m(y, q)$. Shifting contours vertically from $y$ to $y' = -L Y \operatorname{sgn} m$ (using (13) on the seams) yields, for $|m| \ge 8$,
+*Step 2 (Contour shift and Fejér summation).* Define $A_{y, W_\omega}(t, q)$ by taking chart $\alpha$ on $\pi/8 \le t - \alpha < 3\pi/8$ (the seams lie at distance $\pi/8 - \varepsilon > \pi/16 \gg \frac{3}{8}\delta_2$ from the overlap endpoints), and denote its $t$-Fourier coefficients by $d_{m, \omega}(y, q)$ (and those of $A_y$ by $d_m(y, q)$, and of $\Psi_{W_\omega}$ by $c_{m, \omega}(q)$). Note $|d_{m,\omega}(0, q) - c_{m,\omega}(q)| \le C_{\delta_1} D_1 \exp(-c_{\delta_1} r^{-\beta})$ for all $m$, and $c_{m,\omega}(q) = c_{-m,\omega}(q)$ by $O_h$ evenness (with $c_{m,\omega} = 0$ unless $m \in 4\mathbb{Z}$). By Cauchy's theorem on each chart strip:
+- For any $m \ge 0$ (or any $m < 0$ with $|m| \le K_0(a)$), shifting from $y = 0$ to $y = Y$ gives $|d_{m,\omega}(Y, q) - e^{-mY} c_{m,\omega}(q)| \le C_{\delta_1, B} D_1 (1 + e^{K_0 Y}) r^B \le C_{\delta_1, B} D_1 r^{10}$ (since $Y < \log(1/r)$ and $B = K_0(a) + 10$).
+- For $|m| \ge 8$: whenever $\omega m \ge 0$ (including $\omega = 0$), shift $c_{m,\omega}$ to $y' = -LY\operatorname{sgn} m$ (where $\omega y' \le 0$, so **no** $e^{(\pi/2)|\omega|}$ factor appears!), giving $|c_{m,\omega}(q)| \le C_{\delta_1} D_1 e^{(a+2-|m|)LY} + C_{\delta_1, B} D_1 r^B$; by evenness $c_{-m,\omega} = c_{m,\omega}$, this holds for **all** $|m| \ge 8$ and all $\omega \in \{0, +\tau, -\tau\}$.
+- Consequently, for $8 \le |m| \le K_0(a)$ we get $|d_{m,\omega}(Y, q)| \le C_{\delta_1} D_1 e^{(L(a+2) - (L-1)|m|)Y} + C_{\delta_1, B} D_1 r^{10}$ (using $e^{-mY} e^{(a+2-|m|)LY} \le e^{(L(a+2)-(L-1)|m|)Y}$). For $K_0(a) < |m| \le M_0 := \lceil r^{-6}\rceil$, shift $d_{m,\omega}(Y, q)$ directly to $y' = -LY\operatorname{sgn} m$ (paying at most $e^{(\pi/2)|\tau|}$ when $\omega m < 0$, with $e^{-m(Y-y')} \le 1$ for $m > 0$ and $e^{|m|(Y-y')} \le 1$ for $m < 0$). Because $Y \ge \frac{(15/16)^2}{(4+1/16)L(a)}\log(1/r) > \frac{1}{5L(a)}\log(1/r)$ and $|\tau| \le 2\log(1/r)$, we have $(L-1)(|m|-8)Y \ge \pi\log(1/r) \ge \frac{\pi}{2}|\tau|$ for all $|m| > K_0(a)$, so $e^{(\pi/2)|\tau|}$ is absorbed and
+  $$
+  |d_{m,\omega}(Y, q)| \le C_{\delta_1}\, D_1\, e^{(L(a+2) - 8(L-1))Y - (L-1)(|m|-K_0)_+ Y} + C_{\delta_1, B}\, D_1\, r^{10}
+  $$
+  for all $8 \le |m| \le M_0$!
+
+Because $L > 1$ and $L(a+2) - 8(L-1) = 4 - e_{\mathrm{im}}(a)$, summing over $8 \le |m| \le M_0 = \lceil r^{-6}\rceil$ yields $O_{\delta_1}(D_1 e^{(4 - e_{\mathrm{im}}(a))Y})$ (note the $r^{10}$ tail summed over $2M_0 + 1$ modes is $O(D_1 r^4) \ll D_1 e^{(4-e_{\mathrm{im}}(a))Y}$). For $m \in \{0, \pm 4\}$ we have $d_m(Y, q) = e^{-mY} c_m(q) + O_{\delta_1}(D_1 r^{10})$, and for $m \notin 4\mathbb{Z}$ with $|m| < 8$ we have $d_m(Y, q) = O_{\delta_1}(D_1 r^{10})$. Convolving $A_Y$ with the Fejér kernel of order $M_0 = \lceil r^{-6}\rceil$ at any $t$ at distance $\ge \pi/16$ from the seams (using $|A_Y'(s+iY, q)| \le C_{\delta_1} D_1 e^{(\pi/2)|\tau|} e^{(a+2)Y}$ on $|s-t| \le \pi/32$ by Cauchy's estimate on radius $\pi/64$, with $e^{(\pi/2)|\tau|} e^{(a+2)Y}\frac{\log M_0}{M_0} \le C r^{6 - \pi - 1}\log(2/r) \ll r$, and Fejér weight loss $\frac{4}{M_0+1}|e^{4Y}c_4(q)| \ll D_1 r^4$) yields
 $$
-|d_m(Y, q)| \le C_{\delta_1} D_1 e^{(L(a+2) - (L-1)|m|)Y} + C_{\delta_1, 10} D_1 r^{10}.
+A_Y(t, q) = c_0(q) + c_4(q)(e^{4it - 4Y} + e^{-4it + 4Y}) + O_{\delta_1}\!\big(D_1 e^{(4 - e_{\mathrm{im}}(a))Y}\big).
 $$
-Because $L > 1$ and $L(a+2) - 8(L-1) = 4 - e_{\mathrm{im}}(a)$, the geometric series over $8 \le |m| \le M_0 := \lceil r^{-2} \rceil$ sums to $O_{\delta_1}(D_1 e^{(4 - e_{\mathrm{im}}(a))Y})$. For $m \in \{0, \pm 4\}$, $d_m(Y, q) = e^{-mY} c_m(q) + O_{\delta_1}(D_1 r^{10})$. Convolving $A_Y$ with the Fejér kernel of order $M_0 = \lceil r^{-2} \rceil$ at any $t$ at distance $\ge \delta_1/2$ from the seams (using $|A_Y'(t, q)| \le C_{\delta_1} D_1 e^{(a+2)Y}$ by Cauchy's estimate and (13), and $e^{(a+2)Y}(\log M_0)/M_0 \ll r$) gives
+For any $t$ in the overlap $[\alpha + \pi/4 + \varepsilon,\, \alpha + \pi/2 - \varepsilon]$ at distance $\ge \frac{3}{8}\delta_2$ from both endpoints and $\ge \pi/16$ from the seams, (13) replaces $A_Y(t, q) = A_{\alpha+\pi/4}(t+iY, q)$ by $A_\alpha(t+iY, q)$ with error $O_{\delta_1, B}(D_1 r^B)$, giving
 $$
 A_\alpha(t + iY, q) = c_0(q) + c_4(q)(e^{4it - 4Y} + e^{-4it + 4Y}) + O_{\delta_1}\!\big(D_1 e^{(4 - e_{\mathrm{im}}(a))Y}\big).
 \tag{14}
 $$
-On the real line, the same Fejér argument on $\Psi(t, q)$ yields $\Psi(t, q) = c_0(q) + 2c_4(q)\cos(4t) + O_{\delta_1}(D_1 e^{-e_{\mathrm{im}}(a)Y})$ (note $L(6-a) \ge 8 > e_{\mathrm{im}}(a)$ for all $a \in [0, 6)$).
+On the real line, the same Fejér argument on $\Psi(t, q)$ (where $|\Psi'(t, q)| \le C_{\delta_1} D_1$ directly and $|c_m(q)| \le C_{\delta_1} D_1 e^{(a+2-|m|)LY} + C_{\delta_1, B} D_1 r^B$ for $|m| \ge 8$) yields $\Psi(t, q) = c_0(q) + 2c_4(q)\cos(4t) + O_{\delta_1}(D_1 e^{-e_{\mathrm{im}}(a)Y})$ (note $L(6-a) \ge 8 > e_{\mathrm{im}}(a)$ for all $a \in [0, 6)$ and $2 M_0 r^B \le 4 r^{B-6} \le 4 r^{12}$).
 
-*Step 3 (Boundary-clustered two-angle sign bound).* Take $t \in [\pi/2 - 5\delta_1,\, \pi/2 - \delta_1/2]$ (inside $[\varepsilon, \pi/2 - \varepsilon]$ since $\varepsilon = \delta_1/2$, and at distance $\ge \delta_1/2$ from the strip boundary $\pi/2 - \varepsilon$), set $u = t + iY$, and define $\phi(t) = \arg\sin u = \arctan(\cot t \tanh Y)$. Writing $v_0 = \pi/2 - t \in [\delta_1/2, 5\delta_1] \subset (0, \pi/4]$, the exact trigonometric identity
+*Step 3 (Boundary-clustered two-angle sign bound).* Take
 $$
-\tan(v_0 - \phi(t)) = \frac{\sin(2v_0)\, e^{-2Y}}{1 + \cos(2v_0)\, e^{-2Y}}
+t \in \left[\frac{\pi}{2} - 5\delta_1,\; \frac{\pi}{2} - \frac{1}{2}\delta_2\right], \qquad v_0 = \frac{\pi}{2} - t \in \left[\frac{1}{2}\delta_2,\; 5\delta_1\right] \subset \left(0, \frac{\pi}{4}\right],
 $$
-gives $0 < (\pi/2 - t) - \phi(t) \le e^{-2Y}$ strictly! (Also verified in `certify_arb.py`.) Choose $q = x + i\phi(t)$ with $x \in [-2\delta_1, 2\delta_1]$. In **both** charts $\alpha = 0$ and $\alpha = \pi/4$ at $\theta = \alpha + u$, the kernel argument $\log\frac{b}{r|s_0|} + x$ is **purely real**, so $W \ge 0$ pointwise! Moreover, $\cot u = \frac{\sin 2t - i\sinh 2Y}{\cosh 2Y - \cos 2t} = -i + O(e^{-2Y})$ with $\Re\cot u > 0$, $\Im\cot u < 0$, so $w = 1 - \cos(b\cot u/|v|)$ satisfies $\Im w < 0$, $w/|w| = -1 + O(e^{-2Y})$, and $|\Im w|/|w| \le C e^{-2Y}$ uniformly for all $0 < b \le b_0$ (for $b_0$ small enough that $O(e^{-2Y}) \le \eta_d$ or $\eta_m$ at large $Y$). Applying Lemma 3.1(2) (for $a = 0$) or Lemma 3.2(2) (for $a \in (0, 6)$) and integrating against $W \ge 0$ gives
+and recall $\varepsilon = \delta_2 / 8$ (with $\delta_1 \le e^{-2M} < 1/100$). Check all strip and seam margins:
+- Right overlap/strip margin: $(\pi/2 - \varepsilon) - t = v_0 - \varepsilon \ge \frac{1}{2}\delta_2 - \frac{1}{8}\delta_2 = \frac{3}{8}\delta_2 > 0$;
+- Left overlap margin: $t - (\pi/4 + \varepsilon) = \frac{\pi}{4} - v_0 - \varepsilon \ge \frac{\pi}{4} - 5\delta_1 - \frac{1}{8}\delta_2 > \frac{\pi}{8} > \frac{3}{8}\delta_2$;
+- Distance to the nearest seam ($3\pi/8$ or $5\pi/8$): $\min(t - 3\pi/8,\, 5\pi/8 - t) \ge \frac{\pi}{8} - 5\delta_1 > \frac{\pi}{16}$.
+Thus (14) applies strictly to **both** chart $\alpha = 0$ at $\theta = t + iY$ (comparing with $A_Y(t, q) = A_{\pi/4}(t+iY, q)$ via (13)) and chart $\alpha = \pi/4$ at $\theta = \pi/4 + t + iY$ (comparing with $A_Y(\pi/4+t, q) = A_{\pi/2}(\pi/4+t+iY, q)$ via (13)).
+
+Set $u = t + iY$ and define $\phi(t) = \arg\sin u = \arctan(\cot t \tanh Y)$. By the tangent subtraction identity,
+$$
+\tan(v_0 - \phi(t)) = \frac{\sin(2v_0)\, e^{-2Y}}{1 + \cos(2v_0)\, e^{-2Y}},
+$$
+and since $0 < \phi(t) < v_0 \le \pi/4$, we obtain $0 < v_0 - \phi(t) < \tan(v_0 - \phi(t)) \le e^{-2Y}$ strictly! (Also verified across $v_0 \in [\delta_2/2, 5\delta_1]$ in `certify_arb.py`.) Choose $r$ small enough (depending on $a, M, \delta_1$) that $e^{-2Y} \le \frac{1}{4}\delta_2$, $4 e^{-2Y} \le \pi/3$, and $64 e^{-2Y} \le \min(\eta_d, \eta_m)$. Then the continuous strictly decreasing map $\phi$ satisfies:
+- $\phi(\pi/2 - \frac{1}{2}\delta_2) \in [\frac{1}{4}\delta_2,\, \frac{1}{2}\delta_2)$, strictly **below** $\delta_2$;
+- $\phi(\pi/2 - 5\delta_1) \ge 5\delta_1 - \frac{1}{4}\delta_2 > 4\delta_1 + \delta_2$ (since $\delta_1 < 4/5$), strictly **above** $4\delta_1 + \delta_2$.
+Hence $\phi([\pi/2 - 5\delta_1,\, \pi/2 - \frac{1}{2}\delta_2]) \supset [\delta_2,\, 4\delta_1 + \delta_2]$ strictly, and every sampled $q = x + i\phi(t)$ with $x \in [-2\delta_1, 2\delta_1]$ satisfies $|\Im q| = \phi(t) \in [\frac{1}{4}\delta_2, 5\delta_1] \subset [-5\delta_1, 5\delta_1]$ (within Step 1's strip hypothesis).
+
+For each such $q = x + i\phi(t)$, in **both** charts $\alpha = 0$ and $\alpha = \pi/4$ at $\theta = \alpha + u$, the kernel argument $\log\frac{b}{r|s_0|} + x$ is **purely real**, so $W \ge 0$ pointwise! Moreover, writing $\cot u = \frac{\sin(2v_0) - i\sinh(2Y)}{\cosh(2Y) + \cos(2v_0)}$, we have $0 < \Re\cot u \le 2 e^{-2Y}$, $\Im\cot u < 0$, and $\frac{\Re\cot u}{-\Im\cot u} = \frac{\sin(2v_0)}{\sinh(2Y)} \le 4 e^{-2Y}$ (for $Y \ge 1$). Thus for $s = b\cot u/|v| = \alpha_s - i\beta_s$ ($0 < b \le b_0 \le 1/4$, so $\beta_s \le 1/2$), $w = 1 - \cos s$ satisfies $\Im w = -\sin\alpha_s \sinh\beta_s < 0$, $\Re w < 0$, $|\Im w|/|w| \le 32 e^{-2Y}$, and $|\zeta + 1| \le 64 e^{-2Y} \le \min(\eta_d, \eta_m)$ uniformly for all $0 < b \le b_0$! (Also verified in `certify_arb.py`.) Applying Lemma 3.1(2) (for $a = 0$) or Lemma 3.2(2) (for $a \in (0, 6)$) and integrating against $W \ge 0$ gives
 $$
 \Im A_\alpha(\alpha + t + iY,\, x + i\phi(t)) \ge -C_{\delta_1}\, r^a e^{(a-2)Y} \qquad (\alpha = 0, \pi/4).
 $$
-(For $a = 0$, the right-hand side is $-C_{\delta_1} e^{-2Y} \ge -C_{\delta_1} D_1$.) In (14), $e^{-4it}$ changes sign between $\alpha = 0$ and $\alpha = \pi/4$, while $|\Im c_0(q)| \le C D_1$ and $|c_4(q) e^{-4Y}| \le C D_1 e^{-4Y}$. Subtracting the two lower bounds cancels $c_0(q)$'s sign ambiguity and yields
+(For $a = 0$, the right-hand side is $-C_{\delta_1} e^{-2Y}$.) In (14), $e^{-4i(\alpha + t)}$ equals $+e^{-4it}$ at $\alpha = 0$ and $-e^{-4it}$ at $\alpha = \pi/4$, giving two opposite-sign lower bounds:
+$$
+\pm \Im(e^{-4it} c_4(q)) \ge -e^{-4Y} \Im c_0(q) - e^{-4Y}|c_4(q) e^{-4Y}| - C_{\delta_1} D_1 e^{-e_{\mathrm{im}}(a)Y}
+$$
+(since $a - 6 \le -e_{\mathrm{im}}(a)$ for all $a \in [0, 6)$). Using $|\Im c_0(q)| \le C_{\delta_1} D_1$, $|c_4(q)| \le C_{\delta_1} D_1$, and $e^{-4Y} \le e^{-e_{\mathrm{im}}(a)Y}$, combining the two inequalities yields
 $$
 |\Im(e^{-4it} c_4(q))| \le C_{\delta_1}\, D_1\, e^{-e_{\mathrm{im}}(a) Y}.
 $$
-Let $\rho(t) = (\pi/2 - t) - \phi(t) \in (0, e^{-2Y}]$. Then $e^{-4it} c_4(q) = e^{4i\rho(t)} e^{-4x} F(q)$, so
+Let $\rho(t) = v_0 - \phi(t) \in (0, e^{-2Y}]$. Then $e^{-4it} c_4(q) = e^{4i\rho(t)} e^{-4x} F(q)$, so (using $\cos(4\rho(t)) \ge 1/2$ and $e^{4x} \le 2$)
 $$
 |\Im F(q)| \le C_{\delta_1}\, D_1\, e^{-e_{\mathrm{im}}(a) Y} + C e^{-2Y} |F(q)|
 \tag{15}
 $$
-across the entire disk $B_1 = B(q_0, 2\delta_1)$ centered at $q_0 = i(2\delta_1 + \delta_2)$ (since for large $Y$, $x \in [-2\delta_1, 2\delta_1]$ and $\phi(t) \in [\delta_1/2 - e^{-2Y}, 5\delta_1]$ cover $B_1$).
+holds across the **entire** closed disk $\overline{B_1} = \overline{B(q_0, 2\delta_1)}$ centered at $q_0 = i(2\delta_1 + \delta_2)$, since $\overline{B_1}$ lies inside $[-2\delta_1, 2\delta_1] \times [\delta_2, 4\delta_1 + \delta_2]$, which is strictly covered by $\{x + i\phi(t) : x \in [-2\delta_1, 2\delta_1],\, t \in [\pi/2 - 5\delta_1, \pi/2 - \frac{1}{2}\delta_2]\}$.
 
-*Step 4 (Three-circles and 3-round bootstrap).* Let $B_1' = B(q_0, \frac{3}{2}\delta_1)$, $B_2 = B(q_0, 2\delta_1 + \delta_2)$ (which contains $0 \in \partial B_2$), and $B_3 = B(q_0, \sqrt{\delta_1})$. On $B_3$, $|\Im q| \le 2\delta_1 + \delta_2 + \sqrt{\delta_1} < 2\sqrt{\delta_1} = c_\tau$ for small $\delta_1$, and $\cos(\beta \Im q) \ge 1/2$, so directly from the defining integral of $\Psi(\theta, q)$ we have $|F(q)| \le C_{\delta_1} r^a e^{c_\tau |\tau|}$ and hence (by Cauchy's estimate) $|F'(q)| \le C_{\delta_1} r^a e^{c_\tau |\tau|}$ on $B_3$. (Note $D_1 = r^a e^{5\delta_1|\tau|} \le r^a e^{c_\tau|\tau|}$.)
+*Step 4 (Three-circles and 3-round bootstrap).* Let $B_1' = B(q_0, \frac{3}{2}\delta_1)$, $B_2 = B(q_0, 2\delta_1 + \delta_2)$ (which contains $0 \in \partial B_2$), and $B_3 = B(q_0, \sqrt{\delta_1})$. For $\delta_1 \le e^{-2M} < 1/100$, the radii satisfy $\frac{3}{2}\delta_1 < 2\delta_1 < 2\delta_1 + \delta_2 < \sqrt{\delta_1}$ and $2\delta_1 + \delta_2 + \sqrt{\delta_1} < 2\sqrt{\delta_1} = c_\tau$ (with distance $\ge \frac{1}{2}\sqrt{\delta_1}$ from $\overline{B_3}$ to $|\Im q| = c_\tau$), and $\cos(\beta \Im q) \ge 1/2$ on $|\Im q| \le c_\tau$. Directly from the defining integral of $\Psi(\theta, q)$ we have $|F(q)| \le C_{\delta_1} r^a e^{c_\tau |\tau|}$ on $|\Im q| \le c_\tau$, and hence (by Cauchy's estimate on radius $\frac{1}{2}\sqrt{\delta_1}$) $|F'(q)| \le C_{\delta_1} r^a e^{c_\tau |\tau|}$ on $\overline{B_3}$. (Note $D_1 = r^a e^{5\delta_1|\tau|} \le r^a e^{c_\tau|\tau|}$ since $5\delta_1 < 2\sqrt{\delta_1}$.)
 
-Set $E_0 = 0$. Suppose $|F(q)| \le C r^a e^{c_\tau |\tau|} e^{-E_k Y}$ holds on $B_1$ (true at $k = 0$). Then (15) gives $|\Im F(q)| \le C r^a e^{c_\tau |\tau|} e^{-\min(e_{\mathrm{im}}(a),\, 2 + E_k) Y}$ on $B_1$. By the interior harmonic gradient bound and Cauchy–Riemann equations, $|F'(q)| \le C_{\delta_1} r^a e^{c_\tau |\tau|} e^{-\min(e_{\mathrm{im}}(a),\, 2 + E_k) Y}$ on $B_1'$. Hadamard's three-circles theorem on $(r_1', r_2, r_3) = (\frac{3}{2}\delta_1, 2\delta_1 + \delta_2, \sqrt{\delta_1})$ yields, for all $q \in \overline{B_2}$,
+Set $E_0 = 0$. Suppose at round $k \in \{0, 1, 2\}$ that $|F(q)| \le C_{\delta_1} r^a e^{c_\tau |\tau|} e^{-E_k Y}$ holds on $\overline{B_1}$ (true at $k = 0$). Then (15) gives $|\Im F(q)| \le C_{\delta_1} r^a e^{c_\tau |\tau|} e^{-\min(e_{\mathrm{im}}(a),\, 2 + E_k) Y}$ on all of $\overline{B_1}$. For every $q \in B_1'$, $B(q, \delta_1/2) \subset B_1$, so the interior harmonic gradient bound and Cauchy–Riemann equations yield $|F'(q)| = |\nabla \Im F(q)| \le \frac{4}{\delta_1} \sup_{B_1} |\Im F| \le C_{\delta_1} r^a e^{c_\tau |\tau|} e^{-\min(e_{\mathrm{im}}(a),\, 2 + E_k) Y}$ on $B_1'$. Hadamard's three-circles theorem on $(r_1', r_2, r_3) = (\frac{3}{2}\delta_1, 2\delta_1 + \delta_2, \sqrt{\delta_1})$ yields, for all $q \in \overline{B_2}$,
 $$
 |F'(q)| \le C_{\delta_1}\, r^a e^{c_\tau |\tau|} e^{-E_{k+1} Y}, \qquad E_{k+1} = \theta_3 \min\!\big(e_{\mathrm{im}}(a),\, 2 + E_k\big).
 \tag{16}
 $$
-- For $a \in [4, 6)$, $e_{\mathrm{im}}(a) = 6 - a \le 2$, so **Round 0** ($k = 0$) already gives $E_1 = \theta_3 e_{\mathrm{im}}(a)$.
-- For $a \in [0, 4)$, notice $F(x) = e^{4x} B(r e^{-x}, z)$ for real $x$ (where $B(r, z) = c_4(0; r, z)$), so $F'(0; s, z) = (4 - s\partial_s) B(s, z)$. Since $|z| \le 2r \le 2s$ for all $s \in [r, r_0]$ (or $|z|$ arbitrary for $a = 0$), integrating $\frac{d}{ds}(B(s, z)/s^4) = -F'(0; s, z)/s^5$ from $r$ to $r_0$ yields $|F(0; r, z)| = |B(r, z)| \le C r^a e^{c_\tau|\tau|} e^{-\min(E_{k+1} Y, (4 - a - 1/M)\log(1/r))}$. Integrating $F'$ along the straight segment from $0 \in \partial B_2$ to any $q \in B_1 \subset B_2$ gives the same bound on all of $B_1$, closing the induction! For $\theta_3 \ge 15/16$ (in fact $\theta_3 \ge 5/6$ suffices; checked in `verify_b3.py`), $E_1 = 2\theta_3$, $E_2 = (2 + 2\theta_3)\theta_3$, and $E_3 = (2 + E_2)\theta_3 > 4 \ge e_{\mathrm{im}}(a)$, so after **3 rounds** we reach $\min(e_{\mathrm{im}}(a), 2 + E_2) = e_{\mathrm{im}}(a)$ and hence
+- For $a \in [4, 6)$, $e_{\mathrm{im}}(a) = 6 - a \le 2$, so **Round 0** ($k = 0$) already gives $E_1 = \theta_3 e_{\mathrm{im}}(a)$, establishing (17) below.
+- For $a \in [0, 4)$, if $E_{k+1} Y \ge (4 - a - 1/M)\log(1/r)$, then (16) at $q = 0$ immediately gives $|F'(0; r, z)| \le C_{\delta_1} r^{4 - 1/M} e^{c_\tau|\tau|} \le C_{a,M} r^{a + \sigma} e^{c_\tau|\tau|}$, so (17) holds and the iteration terminates. Otherwise $E_{k+1} Y < (4 - a - 1/M)\log(1/r)$; noting $F(x) = e^{4x} B(r e^{-x}, z)$ for real $x$ (where $B(r, z) = c_4(0; r, z)$), so $F'(0; s, z) = (4 - s\partial_s) B(s, z)$, integrating $\frac{d}{ds}(B(s, z)/s^4) = -F'(0; s, z)/s^5$ from $r$ to $r_0$ (with $|z| \le 2r \le 2s$ for all $s \in [r, r_0]$ when $a > 0$; for $a = 0$, $s_* = \sqrt{s^2 + z^2} \ge p_*$ gives $X_{1/s_*} \le X_{1/p_*}$ monotonically!) converges and yields $|F(0; r, z)| = |B(r, z)| \le C_{a,M} r^a e^{c_\tau|\tau|} e^{-E_{k+1} Y}$. Integrating $F'$ along the straight segment from $0 \in \partial B_2$ to any $q \in \overline{B_1} \subset \overline{B_2}$ gives the same bound on all of $\overline{B_1}$, closing the induction! For $\theta_3 \ge 15/16$ (in fact $\theta_3 \ge 5/6$ suffices; checked in `verify_b3.py`), $E_1 = 2\theta_3$, $E_2 = (2 + 2\theta_3)\theta_3$, and $E_3 = (2 + E_2)\theta_3 > 4 \ge e_{\mathrm{im}}(a)$, so after at most **3 rounds** we obtain
   $$
   |(4 - r\partial_r) B(r, z)| = |F'(0; r, z)| \le C_{a,M}\, r^{a + \sigma} e^{c_\tau |\tau|}.
   \tag{17}
   $$
-  (Note for $a = 0$ and Theorem 1, $X_{1/p_*}$ is evaluated at $s_* = \sqrt{s^2 + z^2}$ with $s \ge r$; since $X_{1/s_*} \le X_{1/p_*}$ monotonically as $s$ increases, the factor $X_{1/s_*}$ stays bounded by $X_{1/p_*}$ during the upward integration from $r$ to $r_0$!)
 
 *Step 5 (Removing the radial weight via two-variable Fourier inversion).* Lift the diagonal $t \mapsto (t, t)$ to
 $$
@@ -373,7 +413,7 @@ with $c = |\cos\theta| \ge 1/\sqrt{2}$, $d' = |\sin\theta|$. Shifting one coordi
 $$
 \int_{|\tau| > T_0} |\widehat{H}_\theta(\tau)|\,d\tau \le C_\rho r^a (1 + T_0) e^{-\rho T_0/2} + C_{\rho, B} r^B,
 $$
-where $H_\theta(t) = K(t, t)$. For $a < 4$, integrating (17) from $r$ to $r_0$ bounds $|B(r, z)| \le C r^{a + \sigma} e^{c_\tau|\tau|}$; combining the three real weights $P(t) \in \{1, 1+\cos\tau t, 1+\sin\tau t\}$ yields $|\widehat{H}_\theta(\tau) - \widehat{H}_{\theta'}(\tau)| \le C r^{a+\sigma} e^{c_\tau|\tau|}$ (using Step 2's real-line Fejér bound $e^{-e_{\mathrm{im}}(a)Y} \le r^\sigma$). Balancing $c_\tau T_0 - \sigma\log(1/r) = -(\rho/2) T_0$ at $T_0 = \frac{\sigma}{c_\tau + \rho/2}\log(1/r)$ and inverting at $t = 0$ (where $H_\theta(0) = e^{-1} T(r e(\theta) + z e_3)$) yields (11) (losing an arbitrarily small factor $1/M$ to absorb $(1 + T_0)$). For $a \in (4, 6)$, integrating (17) from $r$ to $\lambda r$ ($1 \le \lambda \le 3$) at fixed $z$ gives $|B(\lambda r, z) - \lambda^4 B(r, z)| \le C r^{a+\sigma} e^{c_\tau|\tau|}$, and the same $T_0$ balancing gives (12). $\square$
+where $H_\theta(t) = K(t, t)$. For $a < 4$, integrating (17) from $r$ to $r_0$ bounds $|B(r, z)| \le C r^{a + \sigma} e^{c_\tau|\tau|}$; combining the three real weights $P(t) \in \{1, 1+\cos\tau t, 1+\sin\tau t\}$ yields $|\widehat{H}_\theta(\tau) - \widehat{H}_{\theta'}(\tau)| \le C r^{a+\sigma} e^{c_\tau|\tau|}$ (using Step 2's real-line Fejér bound $e^{-e_{\mathrm{im}}(a)Y} \le r^\sigma$). Balancing $c_\tau T_0 - \sigma\log(1/r) = -(\rho/2) T_0$ at $T_0 = \frac{\sigma}{c_\tau + \rho/2}\log(1/r)$ (note $T_0 \le \frac{3/4}{3/4 - 1/16}\log(1/r) = \frac{12}{11}\log(1/r) < 2\log(1/r)$, matching the hypothesis $|\tau| \le 2\log(1/r)$!) and inverting at $t = 0$ (where $H_\theta(0) = e^{-1} T(r e(\theta) + z e_3)$) yields (11) (losing an arbitrarily small factor $1/M$ to absorb $(1 + T_0)$). For $a \in (4, 6)$, integrating (17) from $r$ to $\lambda r$ ($1 \le \lambda \le 3$) at fixed $z$ gives $|B(\lambda r, z) - \lambda^4 B(r, z)| \le C r^{a+\sigma} e^{c_\tau|\tau|}$, and the same $T_0$ balancing gives (12). $\square$
 
 *(Remark 3.4: Optimal exponent check.)* Notice that as $M \to \infty$, $\beta \to 1^-$, $\kappa \to 4^+$, $\theta_3 \to 1^-$, $c_\tau \to 0^+$, $\rho \to (\pi/2)^-$, so $\frac{Y}{\log(1/r)} \to \frac{1}{4 L(a)}$ and $\nu \to \frac{e_{\mathrm{im}}(a)}{4 L(a)} = \delta_*(a)$! At $a = 0$, $L(0) = 4/3$, $e_{\mathrm{im}}(0) = 4$, giving $\delta_*(0) = 3/4$. At $a \in (2, 6)$, $L(a) = (10-a)/(6-a)$, $e_{\mathrm{im}}(a) = 6-a$, giving $\delta_*(a) = (6-a)^2/(4(10-a))$. Moreover, the Fejér condition $(a+2)Y < \log(1/r)$ holds automatically across the entire interval $a \in [0, 6)$ because $4(10-a) - (a+2)(6-a) = (a-4)^2 + 12 > 0$ identically!
 
@@ -458,7 +498,7 @@ Define $\widetilde{G}_R(x_\perp) = \sum_{x_3 \in \mathbb{Z}} e^{-|x_3|/R} G_{\be
 
 ---
 
-## 5. Proof of Theorem 3 (Sharp $\gamma = 9$ barriers)
+## 5. Proof of Theorem 3 (Unmollified $\gamma = 9$ delayed-RP examples)
 
 ### 5.1. 3D kernel $G_*$
 Let $L_4 = \partial_x^4 + \partial_y^4 + \partial_z^4$. Direct differentiation (verified identically over `Fraction` polynomials in `verify_b3.py`) gives
@@ -486,7 +526,7 @@ To prove delayed RP for any axial or face-diagonal mirror $x\cdot v = 0$ (or axi
    $$
    \sum_{x \in \mathbb{Z}^3 \setminus \{0\}} G_*(x) \le 52 \sum_{m=1}^\infty m^{-7} \le 52\left(1 + \int_1^\infty t^{-7}\,dt\right) = \frac{182}{3} < 100 = G_*(0).
    $$
-4. Evaluating $Q_8(1, 0, 0) = 1$ and $Q_8(3/5, 4/5, 0) = 23693/78125$ gives exact ratio $(1 - 23693/78125)/2 = 27216/78125$ for every $k \ge 1$.
+4. Evaluating $Q_8(1, 0, 0) = 1$ and $Q_8(3/5, 4/5, 0) = 23693/78125$ gives, for the family $G_c(x) = (c + Q_8(x/|x|))/|x|^9$, the exact ratio $(1 - 23693/78125)/(c + 1) = 54432/(78125(c + 1))$ for every $k \ge 1$ — equal to `27216/78125` at $c = 1$, `6048/78125` at `#8487`'s $c = 8$, and `108864/265625` at $c = 7/10$ (where $\min_{S^2}(0.7 + Q_8) \ge 0.091851261 > 0$ from the certified Arb enclosure). This ratio depends on the arbitrary additive constant $c$ and is not a sharp ratio. Note that `#8487` Proposition 1.2 already establishes the $\gamma = 9$ barrier using the same $Q_8$ (with constant $8$ and a radius-$1/4$ mollifier).
 
 ### 5.2. 2D kernel $H_*$
 Direct differentiation in `verify_b3.py` certifies $L_{4,\mathrm{2D}}^2(-\log r_\perp) = 20160\,\operatorname{Re}((x+iy)^8)/r_\perp^{16}$. For $r_\perp^{-8}$, we use $r_\perp^{-8} = \frac{1}{2304}\int_0^\infty m^7 K_0(m r_\perp)\,dm$ (since $\int_0^\infty u^7 K_0(u)\,du = 2^6 \Gamma(4)^2 = 2304$; verified in `certify_arb.py`) and the 2D Yukawa identity. For $L_{4,\mathrm{2D}}^2(-\log r_\perp)$, use $-\log\sqrt{s^2+u^2} = \frac{1}{2}\int_{-\infty}^\infty e^{iku}\frac{e^{-s|k|}}{|k|}\,dk + \text{const}$ (differentiated in $s$ or $u$ so the IR constant drops out: $\partial_s(-\log r_\perp) = -\frac{1}{2}\int e^{iku-s|k|}dk$, and $L_{4,\mathrm{2D}}$ brings down $2k^4$ for axial and $-2k^4$ for diagonal, both squaring to $4k^8 \ge 0$!). Strict PD on $\mathbb{Z}^2$ follows from $\sum_{x_\perp \ne 0} 3|x_\perp|^{-8} \le 24\sum_{m=1}^\infty m^{-7} \le 28 < 50 = H_*(0)$. Evaluating at $(5k, 0)$ and $(3k, 4k)$ gives $\operatorname{Re}((3/5 + 4i/5)^8) = 164833/390625$ and exact ratio $(1 - 164833/390625)/3 = 75264/390625$. $\square$
@@ -497,14 +537,14 @@ Direct differentiation in `verify_b3.py` certifies $L_{4,\mathrm{2D}}^2(-\log r_
 
 ### 6.1. Three-layer machine verification
 All results pass three independent verification layers invoked by `PYTHONDONTWRITEBYTECODE=1 bash verify.sh`:
-1. **Zero-float pure-integer/`Fraction` verifier (`src/verify_b3.py`):** AST-audited to contain zero `float`/`complex` literals or operations, zero true-division `/` operators, zero `assert` statements, and imports strictly from `{fractions, itertools, json, sys}`. Checks all 5 suites (undelayed Hankel `det = -46`, Lemma 3.1 exact Lagrange identity and Regime 2/3 bounds for $d \in \{2, 4, 6, 8\}$ + Lemma 3.2 for $m \in \{1, 2, 3\}$, explicit rational parameter families certifying Theorems 1/2A/2B/2C and Remark 3.5, exact polynomial derivations of Theorem 3 in 3D and 2D, and exact $2\times 2\times 2$ Ising checks), plus **16/16 adversarial tamper mutations rejected** (`--tamper`).
-2. **Independent `python-flint` Arb ball-arithmetic verifier (`src/certify_arb.py`):** At `dps = 50`, globally certifies Lemma 3.1 Regime 2 ($d \in \{2, 4, 6\}$) and Lemma 3.2 ($m \in \{1, 2, 3\}$) by rigorous adaptive interval bisection, encloses $\min_{S^2}(1 + Q_8) > 43/143$, proves strict positive definiteness via certified Cholesky of delayed-RP Gram matrices for $G_*$ (up to $18\times 18$) and $H_*$ (up to $16\times 16$) across axial site, axial bond, and face-diagonal site mirrors, and certifies the 2D Yukawa $K_0$, 1D Cauchy (via contour rotation to $\arg k = \pi/4$), $r^{-9}$, $r^{-8}$ (with rigorous $[0, 10^{-3}]$ tail bound), and phase $\phi(t)$ identities.
+1. **Zero-float pure-integer/`Fraction` verifier (`src/verify_b3.py`):** AST-audited to contain zero `float`/`complex` literals or operations, zero true-division `/` operators, zero `assert` statements, and imports strictly from `{fractions, itertools, json, sys}`. Checks all 5 suites (undelayed Hankel `det = -46`, Lemma 3.1 exact Lagrange identity and Regime 2/3 bounds for $d \in \{2, 4, 6, 8\}$ + Lemma 3.2 for $m \in \{1, 2, 3\}$ + repaired Lemma 3.3 Step 3 geometry/margin/parameter checks, explicit rational parameter families certifying Theorems 1/2A/2B/2C and Remark 3.5, exact polynomial derivations and parametric $c$-dependence of Theorem 3 in 3D and 2D, and exact $2\times 2\times 2$ Ising checks), plus **18/18 adversarial tamper mutations rejected** (`--tamper`, including `T17`–`T18` reproducing and rejecting the pre-revision Step 3 bugs).
+2. **Independent `python-flint` Arb ball-arithmetic verifier (`src/certify_arb.py`):** At `dps = 50` (and temporarily `dps = 100`/`300` for $r^{-8}$ and $\delta_1 = e^{-2M}$ checks), globally certifies Lemma 3.1 Regime 2 ($d \in \{2, 4, 6\}$) and Lemma 3.2 ($m \in \{1, 2, 3\}$) by rigorous adaptive interval bisection, encloses $\min_{S^2}(1 + Q_8) > 43/143$ (and hence $\min_{S^2}(0.7 + Q_8) > 0$), proves strict positive definiteness via certified Cholesky of delayed-RP Gram matrices for $G_*$ (up to $18\times 18$) and $H_*$ (up to $16\times 16$) across axial site, axial bond, and face-diagonal site mirrors, and certifies the 2D Yukawa $K_0$, 1D Cauchy (via contour rotation to $\arg k = \pi/4$), $r^{-9}$, $r^{-8}$ (with rigorous $[0, 10^{-3}]$ tail bound), phase $\phi(t)$ coverage down to $v_0 = \delta_2/2$, `cot(t+iY)`/$w$ one-sided ratios, and $\delta_1 = e^{-2M}$ bounds for $M \in \{16, 64, 256\}$.
 3. **Exact 256-bit/`BigInt` C++17 lattice enumerator (`src/verify_enum_3x3x2.cpp`):** Compiled with `-Wall -Wextra -Wpedantic -Werror` and `-fopenmp`, exhaustively enumerates all $2^{18} = 262{,}144$ spin states of $3\times 3\times 2$ and all $2^{16} = 65{,}536$ states of $2\times 2\times 4$ at both subcritical ($\tanh\beta = 1/5$) and supercritical ($\tanh\beta = 1/4$) couplings, verifying GKS II, 4-spin switching (6), Gaussian 4- and 6-spin bounds, and exact `BigInt` Bareiss PSD of axial site, face-diagonal site, and axial bond mirror Gram matrices (including full centered energy across the axial bond mirror on $2\times 2\times 4$, explicitly flagged as unchecked on $3\times 3\times 2$ where $L_z = 2$).
 
 ### 6.2. Remaining open gaps for full `PC-90688`
-This submission is strictly a **partial result**. The following parts of `PC-90688` remain open:
+This submission is strictly a **partial result**. The following parts of `PC-90688` remain open (noting accepted `#8487` separately claims stronger `c R^{-5}`, `limsup R^4(\log R)^2 g_\varepsilon(R) > 0`, $\gamma < 9$ pointwise 3D control, and $\nu \in \{1, 2\}$ angle/cone bounds using `[DSS23]`):
 1. Unconditionally removing the near-record scale restriction $R \in \mathcal{E}_{\gamma,\tau}$ in Theorems 2A/2C without assuming reverse-doubling or existence of a convergent exponent $\kappa$.
-2. Raising full 3D pointwise energy control from $\gamma \in (2, 8)$ to $\gamma \in (2, 9)$ (and proving sharper lower bounds on $g_\sigma$ and $g_\varepsilon$ beyond $g_\varepsilon(m) \ge c m^{-6}$, $\limsup m^5 g_\varepsilon(m) > 0$).
+2. Raising full 3D pointwise energy control from $\gamma \in (2, 8)$ to $\gamma \in (2, 9)$ (and proving sharper lower bounds on $g_\sigma$ and $g_\varepsilon$ beyond $g_\varepsilon(m) \ge c m^{-6}$, $\limsup m^5 g_\varepsilon(m) > 0$) under our narrower premise set (`[ADCS15]`, `[DCT16]`, `[DCP25]`).
 3. Establishing uniform finite-scale $O(R^{-\delta})$ rotational invariance in $\prod_i g_{\alpha_i}(R)^{1/2}$ normalization for general $n \ge 3$ tuples containing at least one $\varepsilon$ (especially even spin count with $\nu \ge 1$ on unrestricted separated compact sets $K \subset (\mathbb{R}^3)^n$).
 
 ---

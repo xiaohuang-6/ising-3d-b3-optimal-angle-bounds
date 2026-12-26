@@ -5,7 +5,8 @@
     "k0_err_ub": "4.37e-35",
     "phi_bound_ok": true,
     "r8_err_ub": "9.12e-26",
-    "r9_err_ub": "2.19e-31"
+    "r9_err_ub": "2.19e-31",
+    "step3_coverage_ok": true
   },
   "lemma32_fm": [
     {
@@ -27,6 +28,7 @@
   "q8_min_s2": {
     "beats_43_143": true,
     "boxes": 182991,
+    "min_0p7_plus_q8_lb": "0.091851261",
     "min_1_plus_q8_lb": "0.39185126",
     "min_1_plus_q8_ub": "1.2160410"
   },

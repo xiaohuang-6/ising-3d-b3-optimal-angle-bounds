@@ -7,21 +7,23 @@ zero `assert` statements, and no `math` import.
 Suites:
   1. Undelayed Hankel counterexample (det = -46) and delayed positivity.
   2. Lemma 3.1 exact Lagrange partial-fraction identity and Regime 2 derivative margins
-     for even delays d in {2, 4, 6, 8}.
+     for even delays d in {2, 4, 6, 8}, plus Lemma 3.3 Step 3 geometry/overlap checks.
   3. Explicit rational parameter families certifying:
      - Theorem 1: delta = 3/4 - 2/N (and Remark 3.5: delta = 1/2 - 2/N).
      - Theorem 2A: delta_*(gamma) across gamma in (2, 8), including exact 3-round bootstrap.
-     - Theorem 2B: near-record log densities and gains vs. accepted #4785/#5985 and open #8487.
+     - Theorem 2B: near-record log densities (marking parts already in #5985/#8487 as not new)
+       and conditional all-scale exponents.
      - Theorem 2C: 2D x_3-damped energy correlation across gamma in (3, 9).
-  4. Theorem 3 exact symbolic/rational verification of 3D and 2D sharp gamma = 9 barriers:
+  4. Theorem 3 exact symbolic/rational verification of 3D and 2D unmollified gamma = 9 examples:
      - Exact integer derivation of r^17 * L_4^2(r^{-1}) = 124740 * Q_8(x, y, z).
      - Exact symmetric-poly identity Q_8 = 1 - 18 e_2 + 65 e_2^2 - 52 e_3 and 1 + Q_8 >= 43/143.
-     - Exact anisotropy ratio 27216/78125 = (9/2) * (6048/78125) and diagonal dominance < 100.
+     - Exact parametric anisotropy ratio 54432/(78125*(c+1)) for c + Q_8 (c=1: 27216/78125,
+       c=8: 6048/78125, c=7/10: 108864/265625) and diagonal dominance < 100.
      - Exact integer derivation of r_perp^16 * L_{4,2D}^2(-log r_perp) = 20160 * Q_8^{2D}.
-     - Exact 2D anisotropy ratio 75264/390625 and diagonal dominance < 50.
+     - Exact 2D anisotropy ratio 75264/390625 (at c=2) and diagonal dominance < 50.
      - Exact 2D Fourier multiplier positivity for axial and face-diagonal mirrors.
   5. Finite-graph random-current identities & Proposition 4 checks (exact rational ratios).
-  6. Adversarial tamper suite (--tamper): 16 independent mutations, each required to fail.
+  6. Adversarial tamper suite (--tamper): 18 independent mutations, each required to fail.
 """
 
 from fractions import Fraction
@@ -156,6 +158,30 @@ def check_suite_1_hankel(cfg, failures):
     return {"undelayed_det": det_undelayed, "A": A}
 
 
+def check_step3_geometry(delta_1, eps, v_min, v_max, e_bnd, failures, tag):
+    """Exact rational verification of Lemma 3.3 Step 3 strip margin and B_1 coverage."""
+    delta_2 = delta_1 * delta_1
+    # Disk B_1 = B(i*(2*delta_1 + delta_2), 2*delta_1) spans Im q in [delta_2, 4*delta_1 + delta_2]
+    b1_lo = delta_2
+    b1_hi = FOUR * delta_1 + delta_2
+    # 1. Strip containment with strictly positive margin to pi/2 - eps (and overlap left edge pi/4 + eps)
+    require(eps > ZERO and v_min > eps, f"{tag}: v_min does not stay strictly inside pi/2 - eps", failures)
+    require(v_min - eps >= q(3, 8) * delta_2, f"{tag}: right strip margin < (3/8)*delta_2", failures)
+    # Using pi/4 > 3/4 (since pi > 3)
+    require(q(3, 4) - v_max - eps > q(1, 2), f"{tag}: left overlap margin too small", failures)
+    # 2. Sampled phi(t) range covers all of [delta_2, 4*delta_1 + delta_2] given 0 < v_0 - phi(t) <= e_bnd
+    require(e_bnd > ZERO and v_min - e_bnd > ZERO, f"{tag}: phi lower bound not positive", failures)
+    require(v_min < b1_lo, f"{tag}: phi at t_max does not reach below delta_2", failures)
+    require(v_max - e_bnd > b1_hi, f"{tag}: phi at t_min does not exceed 4*delta_1 + delta_2", failures)
+    # 3. Disk nesting and c_tau = 2*sqrt(delta_1) bounds (checked via squaring)
+    r2 = TWO * delta_1 + delta_2
+    require(q(3, 2) * delta_1 < TWO * delta_1 and TWO * delta_1 < r2, f"{tag}: r1' < r1 < r2 failed", failures)
+    require(r2 * r2 < delta_1, f"{tag}: r2 < sqrt(delta_1) failed", failures)
+    require(v_max * v_max < FOUR * delta_1, f"{tag}: v_max < 2*sqrt(delta_1) failed", failures)
+    # 4. beta = 1 / (1 + 12*delta_1/pi) satisfies beta*(pi/2 + 5*delta_1) <= pi/2 - delta_1/2 (since pi > 3)
+    require(ONE + FOUR * delta_1 < TWO, f"{tag}: beta phase margin failed", failures)
+
+
 def check_suite_2_lagrange_lemma31(cfg, failures):
     # Check Lemma 3.1 exact Lagrange identity & Regime 2/3 exact rational inequalities
     # for even d in {2, 4, 6, 8}
@@ -237,10 +263,37 @@ def check_suite_2_lagrange_lemma31(cfg, failures):
     t2 = (TWO + t1) * th_min
     t3 = (TWO + t2) * th_min
     require(t3 > FOUR, "3-round bootstrap did not beat 4 at theta=5/6", failures)
+    # Verify repaired Lemma 3.3 Step 3 geometry across delta_1 in {1/100, 1/1000, 1/10000}
+    for d1 in [q(1, 100), q(1, 1000), q(1, 10000)]:
+        d2 = d1 * d1
+        check_step3_geometry(d1, d2 * q(1, 8), d2 * q(1, 2), q(5) * d1, d2 * q(1, 4), failures, f"Step3_{d1}")
+    # Verify parameter bounds at M >= 16 with delta_1 <= e^{-2M} (using e > 5/2 > 9/4 and pi > 3)
+    # e > 5/2 => (3/2)^2 = 9/4 < e => log(3/2) < 1/2
+    require(q(3, 2) ** 2 < q(5, 2), "9/4 < 5/2 check failed", failures)
+    for M in [16, 64, 256, 1024]:
+        # Using e^{2M} > (2M)^3 / 6 = (4/3)*M^3 > 4*M^2 => delta_1 < 1/(4*M^2)
+        require(q(4, 3) * (M ** 3) > FOUR * (M ** 2), f"delta_1 < 1/(4M^2) failed at M={M}", failures)
+        d1_ub = q(1, 4 * M * M)
+        # beta > 1 - 1/M because 12*d1/pi < 4*d1 = 1/M^2 < 1/M
+        require(FOUR * d1_ub < q(1, M), f"beta > 1-1/M failed at M={M}", failures)
+        # kappa = 4 / (1 - d1^2/pi) < 4 + 1/M (using d1^2/pi < d1^2)
+        y_kap = d1_ub * d1_ub
+        kap_ub = FOUR * inv_q(ONE - y_kap)
+        require(kap_ub < FOUR + q(1, M), f"kappa < 4+1/M failed at M={M}", failures)
+        # 1 - theta_3 < (1/2)/(M - 1/2) < 1/M
+        require(q(1, 2) * inv_q(Fraction(M) - q(1, 2)) < q(1, M), f"theta_3 > 1-1/M failed at M={M}", failures)
+    # Verify fixed K_0(a) = 8 + ceil(5*pi*L(a)/(L(a)-1)) suffices using pi < 4 and T_0 < 2*log(1/r)
+    for M in [16, 64]:
+        y_min_ratio = ((ONE - q(1, M)) ** 2) * inv_q(FOUR + q(1, M))
+        require(y_min_ratio > q(1, 5), f"Y*L/log(1/r) > 1/5 failed at M={M}", failures)
+    t0_max = q(3, 4) * inv_q(q(3, 4) - q(1, 16))
+    require(t0_max < TWO, "T_0/log(1/r) < 2 failed", failures)
     return {
         "delays_checked": checked_d,
         "bootstrap_theta_9_10": [str(r1), str(r2), str(r3)],
         "bootstrap_theta_5_6": [str(t1), str(t2), str(t3)],
+        "step3_eps_formula": "delta_2/8",
+        "step3_t_range": "[pi/2 - 5*delta_1, pi/2 - delta_2/2]",
     }
 
 
@@ -285,14 +338,13 @@ def check_param_family(a, delta_target, cfg, failures, tag):
     # Check real-line Fejer at |m|=8: L*(8-a-2) > exp_im
     real_d8 = L * (q(6) - a)
     require(real_d8 > exp_im, f"{tag}: real Fejer d8 check failed", failures)
-    # Check explicit rational realization with small eps, delta_1, beta, theta, rho, P_*!
-    # We find integer M large enough that all strict inequalities hold simultaneously.
-    # For any fixed integer M >= 16:
-    #   Let k = 4 + 1/M (strip margin eps chosen so pi/(pi/4 - 2*eps) <= k)
-    #   Let beta = 1 - 1/M (delta_1 chosen so 1/(1 + 5*sqrt(delta_1)/pi) >= beta)
+    # Check explicit rational realization with small eps = delta_2/8, delta_1 <= e^{-2M}, beta, theta, rho, P_*!
+    # For any fixed integer M >= 16 and delta_1 <= e^{-2M}, delta_2 = delta_1^2, eps = delta_2/8:
+    #   Let k = 4 + 1/M (kappa = pi/(pi/4 - 2*eps) = 4/(1 - delta_1^2/pi) < k)
+    #   Let beta = 1 - 1/M (since 1/(1 + 12*delta_1/pi) > beta)
     #   Let y_frac = (beta * (1 - 1/M)) / (k * L)
-    #   Let theta = 1 - 1/M (three-circles weight >= theta as delta_1 -> 0)
-    #   Let tau_growth = 1/M (since 2*sqrt(delta_1) <= 1/M)
+    #   Let theta = 1 - 1/M (since theta_3 > 1 - (1/2)/(M - 1/2) > 1 - 1/M)
+    #   Let tau_growth = 1/M (since c_tau = 2*sqrt(delta_1) < 1/M)
     #   Let rho_half = 3/4 - 1/M (since rho -> pi/2 > 3/2, rho/2 > 3/4 - 1/M)
     #   Then radial exponent = sigma * (rho_half / (tau_growth + rho_half)) * (1 - 1/M)
     #   And space cutoff P_* = R^{-1 + 1/M^2}, j = M^3:
@@ -521,9 +573,18 @@ def check_suite_4_barriers(cfg, failures):
     val_340 = poly_eval(Q8, (q(3), q(4), q(0))) * inv_q(q(5) ** 8)
     require(val_axis == ONE, "Q8(1,0,0) != 1", failures)
     require(val_340 == q(23693, 78125), "Q8(3/5,4/5,0) != 23693/78125", failures)
-    ratio_3d = (ONE - val_340) * inv_q(TWO)
-    require(ratio_3d == cfg["ratio_3d"], "3D ratio != 27216/78125", failures)
-    require(ratio_3d == q(9, 2) * q(6048, 78125), "3D ratio != (9/2)*(6048/78125)", failures)
+    # Verify parametric anisotropy ratio for G_c(x) = (c + Q_8(x/|x|)) / |x|^9:
+    # ratio(c) = (1 - 23693/78125) / (c + 1) = 54432 / (78125 * (c + 1)), which depends on arbitrary c!
+    # c = 1 gives 27216/78125; c = 8 (#8487) gives 6048/78125; c = 7/10 gives 108864/265625 > 27216/78125.
+    diff_num = ONE - val_340
+    require(diff_num == q(54432, 78125), "1 - Q8(3/5,4/5,0) != 54432/78125", failures)
+    ratio_3d = diff_num * inv_q(TWO)
+    ratio_c8 = diff_num * inv_q(q(9))
+    ratio_c07 = diff_num * inv_q(ONE + q(7, 10))
+    require(ratio_3d == cfg["ratio_3d"], "3D ratio at c=1 != 27216/78125", failures)
+    require(ratio_c8 == q(6048, 78125), "3D ratio at c=8 != 6048/78125", failures)
+    require(ratio_c07 == q(108864, 265625) and ratio_c07 > ratio_3d and ratio_3d > ratio_c8,
+            "parametric c-dependence check failed", failures)
 
     # Exact strict diagonal-dominance proof: sum_{x in Z^3 \ {0}} 2 / |x|^9 < 100
     # Bound by shell m = |x|_inf >= 1: |{x: |x|_inf = m}| = (2m+1)^3 - (2m-1)^3 = 24 m^2 + 2 <= 26 m^2
@@ -589,6 +650,8 @@ def check_suite_4_barriers(cfg, failures):
     return {
         "q8_min_lb_3d": str(lb_3d),
         "ratio_3d": str(ratio_3d),
+        "ratio_3d_c07": str(ratio_c07),
+        "ratio_3d_c8": str(ratio_c8),
         "tail_3d_ub": str(tail_3d_ub),
         "ratio_2d": str(ratio_2d),
         "tail_2d_ub": str(tail_2d_ub),
@@ -722,7 +785,7 @@ def default_cfg():
 
 
 def run_tamper():
-    # 16 independent adversarial mutations; every single one MUST be rejected!
+    # 18 independent adversarial mutations; every single one MUST be rejected!
     cases = [
         ("T01_undelayed_det_zero", lambda c: c.__setitem__("undelayed_det", 0)),
         ("T02_undelayed_det_pos", lambda c: c.__setitem__("undelayed_det", 46)),
@@ -746,6 +809,8 @@ def run_tamper():
         make_direct_tamper("T14_thm2a_gamma4_exceeds_1_2", lambda f: check_param_family(q(2), q(1, 2), default_cfg(), f, "T14")),
         make_direct_tamper("T15_thm2c_gamma15_2_exceeds_9_88", lambda f: check_param_family(q(9, 2), q(9, 88), default_cfg(), f, "T15")),
         make_direct_tamper("T16_thm2c_gamma89_10_exceeds_1_1640", lambda f: check_param_family(q(59, 10), q(1, 1640), default_cfg(), f, "T16")),
+        make_direct_tamper("T17_step3_eps_hits_vmax", lambda f: check_step3_geometry(q(1, 100), q(1, 200), q(1, 200), q(5, 100), q(1, 40000), f, "T17")),
+        make_direct_tamper("T18_step3_vmin_misses_b1", lambda f: check_step3_geometry(q(1, 100), q(1, 80000), q(1, 200), q(5, 100), q(1, 40000), f, "T18")),
     ]
 
     rejected = 0

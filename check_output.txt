@@ -11,5 +11,5 @@ BYTE_IDENTICAL_EXACT=PASS
 ARB_B3_STATUS=PASS
 ARB_B3_JSON={"all_gram_strictly_pd": true, "dps": 50, "k0_err_ub": "4.37e-35", "lemma32_m_boxes": [2, 2, 2], "q8_min_lb": "0.39185126", "q8_min_ub": "1.2160410", "r8_err_ub": "9.12e-26", "r9_err_ub": "2.19e-31", "regime2_d_boxes": [2, 2, 2]}
 BYTE_IDENTICAL_ARB=PASS
-=== [5/5] Adversarial tamper suite (16 mutations) ===
-TAMPER_TESTS_REJECTED=16/16
+=== [5/5] Adversarial tamper suite (18 mutations) ===
+TAMPER_TESTS_REJECTED=18/18

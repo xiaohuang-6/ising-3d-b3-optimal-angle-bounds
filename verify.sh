@@ -49,5 +49,5 @@ python3 -B src/certify_arb.py --out "$TMPBIN/arb_b3_summary.json"
 diff -u data/arb_b3_summary.json "$TMPBIN/arb_b3_summary.json"
 echo "BYTE_IDENTICAL_ARB=PASS"
 
-echo "=== [5/5] Adversarial tamper suite (16 mutations) ==="
+echo "=== [5/5] Adversarial tamper suite (18 mutations) ==="
 python3 -B src/verify_b3.py --tamper

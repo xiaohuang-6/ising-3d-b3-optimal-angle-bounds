@@ -6,7 +6,8 @@ Independently certifies (zero code shared with verify_b3.py):
      for d in {2, 4, 6} via rigorous adaptive Arb interval bisection (dividing out psi!).
   2. Lemma 3.2: Im((-1)^m zeta^m / (1 + t*zeta)) / psi > 0 rigorously across
      (t, xi, psi) in [0, 1/2] x [0, 1/48] x (0, 1/48] for m in {1, 2, 3}.
-  3. Theorem 3: Global Arb enclosure of min_{S^2} (1 + Q_8(x, y, z)) > 43/143,
+  3. Theorem 3: Global Arb enclosure of min_{S^2} (1 + Q_8(x, y, z)) > 43/143
+     (and hence min_{S^2} (0.7 + Q_8) > 0),
      plus strict positive definiteness of delayed-RP Gram matrices for G_* (3D) and
      H_* (2D) across axial site, axial bond, and face-diagonal site mirrors (up to 18x18),
      plus exact undelayed det = -46 eigenvalue check.
@@ -14,7 +15,8 @@ Independently certifies (zero code shared with verify_b3.py):
      - 2D Yukawa identity: K_0(m_0 sqrt(s^2+u^2)) = (1/2) int exp(i k u - s sqrt(k^2+m_0^2)) / sqrt(k^2+m_0^2) dk
      - 1D Cauchy identity: exp(-m_0 |x_3|) = (1/pi) int m_0 / (k^2+m_0^2) exp(i k x_3) dk
      - 3D r^{-9} Yukawa representation: r^{-9} = (1/7!) int m^7 exp(-m r) / r dm
-     - Exact phi(t) bound: 0 < (pi/2 - t) - arctan(cot(t)*tanh(Y)) <= exp(-2Y).
+     - Exact phi(t) bound down to v_0 = delta_2/2 covering B_1 in Lemma 3.3 Step 3,
+       plus cot(t+iY) / w one-sided ratio checks and delta_1 = exp(-2M) parameter checks.
 """
 
 import json
@@ -219,10 +221,13 @@ def certify_q8_min_s2():
         stack.append((u2, v1, depth + 1))
         stack.append((u2, v2, depth + 1))
     assert global_lb > target_lb
+    c07_min_lb = global_lb - arb(3) / arb(10)
+    assert c07_min_lb > 0
     return {
         "boxes": boxes,
         "min_1_plus_q8_lb": str(global_lb.str(8, radius=False)),
         "min_1_plus_q8_ub": str(global_ub_at_min.str(8, radius=False)),
+        "min_0p7_plus_q8_lb": str(c07_min_lb.str(8, radius=False)),
         "beats_43_143": True,
     }
 
@@ -349,7 +354,7 @@ def certify_integral_identities():
     err_r9 = abs(lhs_r9 - rhs_r9)
     assert err_r9 < arb(1e-18), f"r^-9 identity error {err_r9}"
 
-    # 4. Exact phase inequality for t in [pi/4, pi/2):
+    # 4. Exact phase inequality for t in [pi/4, pi/2) and repaired Lemma 3.3 Step 3 coverage:
     #    0 < (pi/2 - t) - arctan(cot(t)*tanh(Y)) < exp(-2Y)
     for tidx in range(1, 20):
         t = arb.pi() / 2 - arb(tidx) * (arb(1) / arb(200))
@@ -359,6 +364,68 @@ def certify_integral_identities():
             phi = ((t.cos() / t.sin()) * Y.tanh()).atan()
             dt = (arb.pi() / 2 - t) - phi
             assert dt.lower() > 0 and dt.upper() < (-arb(2) * Y).exp().lower()
+    # Explicit Step 3 check at delta_1 = 1/100, delta_2 = 1/10000, eps = delta_2/8,
+    # v_0 in [delta_2/2, 5*delta_1], Y in {6, 8, 12} (so exp(-2Y) < delta_2/4):
+    d1 = arb(1) / arb(100)
+    d2 = d1 * d1
+    eps = d2 / arb(8)
+    for v_idx, v0 in enumerate([d2 / arb(2), d2, arb(2) * d2, arb(5) * d1]):
+        assert (v0 - eps).lower() > (arb(374) / arb(1000) * d2).upper()
+        t = arb.pi() / 2 - v0
+        for Y_val in [6, 8, 12]:
+            Y = arb(Y_val)
+            e2Y = (-arb(2) * Y).exp()
+            assert e2Y.upper() < (d2 / arb(4)).lower()
+            phi = ((t.cos() / t.sin()) * Y.tanh()).atan()
+            dt = v0 - phi
+            assert dt.lower() > 0 and dt.upper() < e2Y.lower()
+            if v_idx == 0:
+                assert phi.lower() > (d2 / arb(4)).upper() and phi.upper() < d2.lower()
+            if v_idx == 3:
+                assert phi.lower() > (arb(4) * d1 + d2).upper()
+    # Check cot(t+iY) and w = 1 - cos(b*cot(t+iY)/|v|) one-sided ratio at Y = 8:
+    Y = arb(8)
+    e2Y = (-arb(2) * Y).exp()
+    for v0 in [d2 / arb(2), d2, arb(5) * d1]:
+        t = arb.pi() / 2 - v0
+        u_c = acb(t, Y)
+        cot_u = u_c.cos() / u_c.sin()
+        assert cot_u.real.lower() > 0 and cot_u.imag.upper() < 0
+        for b_num, b_den in [(1, 1000), (1, 10), (1, 4)]:
+            b_val = arb(b_num) / arb(b_den)
+            for v_len in [arb(1), arb(2).sqrt()]:
+                s_c = acb(b_val / v_len) * cot_u
+                w_c = acb(1) - s_c.cos()
+                wb = abs(w_c)
+                zeta_p1 = abs(w_c / wb + acb(1))
+                assert w_c.imag.upper() < 0
+                assert (abs(w_c.imag) / wb).upper() < (arb(32) * e2Y).lower()
+                assert zeta_p1.upper() < (arb(64) * e2Y).lower()
+    # Check Lemma 3.3 parameter bounds at delta_1 = exp(-2M) for M in {16, 64, 256}:
+    old_dps_p = ctx.dps
+    try:
+        ctx.dps = 300
+        for M in [16, 64, 256]:
+            Ma = arb(M)
+            d1m = (-arb(2) * Ma).exp()
+            d2m = d1m * d1m
+            epsm = d2m / arb(8)
+            betam = arb(1) / (arb(1) + arb(12) * d1m / arb.pi())
+            kappam = arb.pi() / (arb.pi() / arb(4) - arb(2) * epsm)
+            ctau_m = arb(2) * d1m.sqrt()
+            r1p = (arb(3) / arb(2)) * d1m
+            r2m = arb(2) * d1m + d2m
+            r3m = d1m.sqrt()
+            th3 = (r3m / r2m).log() / (r3m / r1p).log()
+            assert betam.lower() > (arb(1) - arb(1) / Ma).upper()
+            assert kappam.upper() < (arb(4) + arb(1) / Ma).lower()
+            assert ctau_m.upper() < (arb(1) / Ma).lower()
+            assert th3.lower() > (arb(1) - arb(1) / Ma).upper()
+            # beta * (pi/2 - eps + 5*d1) < pi/2 - d1/2
+            arg_b = betam * (arb.pi() / arb(2) - epsm + arb(5) * d1m)
+            assert arg_b.upper() < (arb.pi() / arb(2) - d1m / arb(2)).lower()
+    finally:
+        ctx.dps = old_dps_p
 
     # 5. Theorem 3 2D H_* integral identity:
     #    r^{-8} = (1/2304) int_0^inf m^7 K_0(m*r) dm, since int_0^inf u^7 K_0(u) du = 2^6 Gamma(4)^2 = 2304.
@@ -393,6 +460,7 @@ def certify_integral_identities():
         "r9_err_ub": str(err_r9.upper().str(3, radius=False)),
         "r8_err_ub": str(err_r8.upper().str(3, radius=False)),
         "phi_bound_ok": True,
+        "step3_coverage_ok": True,
     }
 
 

@@ -25,7 +25,9 @@
       4,
       6,
       8
-    ]
+    ],
+    "step3_eps_formula": "delta_2/8",
+    "step3_t_range": "[pi/2 - 5*delta_1, pi/2 - delta_2/2]"
   },
   "suite3_exponents": {
     "thm1_checks": [
@@ -213,6 +215,8 @@
     "q8_min_lb_3d": "43/143",
     "ratio_2d": "75264/390625",
     "ratio_3d": "27216/78125",
+    "ratio_3d_c07": "108864/265625",
+    "ratio_3d_c8": "6048/78125",
     "tail_2d_ub": "28",
     "tail_3d_ub": "182/3"
   },
